@@ -192,3 +192,8 @@ popover = [[UIPopoverController alloc] initWithContentViewController:settings];
 ```
 
 This will show a panel that will let the user enable or disable the SDK, as well as check the battery level of their Jot and set palm rejection and shortcut button preferences.
+<<<<<<< HEAD:Getting-Started-Guide.md
+=======
+
+
+>>>>>>> Minor changes:GettingStarted.md
