@@ -13,7 +13,7 @@
 - - -
 
 
-##Download the JotTouchSDK
+###Download the JotTouchSDK
 
 You can download the latest version of the JotTouchSDK from:
 
@@ -24,10 +24,10 @@ or you can clone the repository directly with:
 $ git clone git@github.com:Adonit/JotTouchSDK.git
 ```
 
-##Adding the JotTouchSDK to your project
+###Adding the JotTouchSDK to your project
 After downloading the SDK, copy the included JotTouchSDK.framework into your project’s folder.
 
-##Building your app with the Jot Touch SDK
+###Building your app with the Jot Touch SDK
 
 Next, it’s time to link the JotTouchSDK framework to your app. To do that, select your project’s name in the Project Navigator in Xcode (1), then select your app’s target (2), then choose Build Phases from the top bar navigation (3), and finally press the + button to link a new framework to your project (4).
 
@@ -56,14 +56,14 @@ Now you’re ready to start using the JotTouchSDK!
 - - -
 
 
-##Including the JotTouchSDK
+###Including the JotTouchSDK
 To use the JotTouchSDK from any of our project’s source files, simply include the JotStylusManager from the SDK’s folder:
 
 ```objectivec
 #import <JotTouchSDK/JotStylusManager.h>
 ```
 
-##Enable the JotTouchSDK
+###Enable the JotTouchSDK
 Before you can connect to a Jot Touch stylus, you’ll need to explicitly enable the SDK from within your application. By default, the JotTouchSDK is disabled. This call will enable the SDK to listen for stylus connections over Bluetooth.
 
 ```objectivec
@@ -78,7 +78,7 @@ To re-disable the SDK after enabling, simply:
 
 When the JotSDK is disabled, it will never send any calls to the delegates you specify on the JotStylusManager.
 
-##Register Your Drawing UIView
+###Register Your Drawing UIView
 In order for the JotTouchSDK to determine which of the touch events belong to a finger or stylus, it needs to intercept the UITouch events on your UIView. To register your view so that the JotTouchSDK can listen to these events, call the registerView: method on the JotStylusManager, as below:
 
 ```objectivec
