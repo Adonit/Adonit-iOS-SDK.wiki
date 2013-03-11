@@ -8,7 +8,7 @@
 - [Listen for Stylus Connection Events](#wiki-connectionEvents)
 - [Jot Settings Panel](#wiki-settingsPannel)
 
-- - -
+
 # <a name="importing"/> Importing the JotTouchSDK
 - - -
 
@@ -87,7 +87,7 @@ In order for the JotTouchSDK to determine which of the touch events belong to a 
 
 That’s all that is needed for the JotTouchSDK to start sending stylus events to your delegates.
 
-- - -
+
 # <a name="configuring"/> Configuring the JotTouchSDK
 - - -
 
@@ -140,7 +140,7 @@ If using the Jot Touch UI elements, you can also configure additional options th
 
 If the user changes the active shortcut, either through the provided JotSettingsController or otherwise, you can always access the current short.cut through the button1Shortcut and button2Shortcut properties of the JotStylusManager. These properties are readwrite, so you can also set to any JotShortcut.
 
-- - -
+
 # <a name="drawingEvents"/> Listen for Drawing Events
 - - -
 
@@ -181,7 +181,7 @@ Many applications may add additional gestures to their drawing UIView, such as a
 
 Jot palm rejection can also be optimized for left vs right handed users. The SDK will default to right handed users, but can be set with the palmRejectionOrientation property on the JotStylusManager.
 
-- - -
+
 # <a name="connectionEvents"/>Listen for Stylus Connection Events
 - - -
 
@@ -212,7 +212,7 @@ The delegate must conform to the StylusConnectionDelegate protocol:
 }
 ```
 
-- - -
+
 # <a name="settingsPanel"/>Jot Settings Panel
 - - -
 
