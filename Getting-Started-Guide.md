@@ -213,7 +213,7 @@ The delegate must conform to the StylusConnectionDelegate protocol:
 ```
 
 
-# <a name="settingsPanel"/>Jot Settings Panel
+# <a name="settingsPannel"/>Jot Settings Panel
 - - -
 
 
