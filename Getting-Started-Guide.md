@@ -103,7 +103,7 @@ To set up an action for the buttons, add the following code when your applicatio
 There is a parallel method for the 2nd button beginning with 
 
 ```objectivec
-addShortcutOptionButton2Default:.
+addShortcutOptionButton2Default:
 ```
 
 These two methods will set the default button behaviors, and will call the target’s selector each time the button is pressed. The repeatRate determines how often the selector will be called if the user holds down the stylus button.
