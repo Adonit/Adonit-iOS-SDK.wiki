@@ -1,4 +1,4 @@
-#Getting Started with the Jot Touch SDK
+#Importing the JotTouchSDK
 
 ##Download the JotTouchSDK
 
@@ -7,7 +7,7 @@ You can download the latest version of the JotTouchSDK from:
 https://github.com/Adonit/JotTouchSDK
 
 or you can clone the repository directly with:
-```objectivec
+```delphi
 $ git clone git@github.com:Adonit/JotTouchSDK.git
 ```
 
@@ -177,6 +177,7 @@ The delegate must conform to the StylusConnectionDelegate protocol:
 ```
 
 ##Jot Settings Panel
+###Creating a Settings View Controller
 The Jot Touch SDK also provides a default settings panel to let the user easily update their left/right handedness, set their preferred shortcut button behavior, and other options.
 
 To show the settings panel, simply add the JotSettingsViewController to a UIPopoverController:
@@ -192,8 +193,3 @@ popover = [[UIPopoverController alloc] initWithContentViewController:settings];
 ```
 
 This will show a panel that will let the user enable or disable the SDK, as well as check the battery level of their Jot and set palm rejection and shortcut button preferences.
-<<<<<<< HEAD:Getting-Started-Guide.md
-=======
-
-
->>>>>>> Minor changes:GettingStarted.md
