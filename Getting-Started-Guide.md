@@ -7,7 +7,7 @@ You can download the latest version of the JotTouchSDK from:
 https://github.com/Adonit/JotTouchSDK
 
 or you can clone the repository directly with:
-```
+```objectivec
 $ git clone git@github.com:Adonit/JotTouchSDK.git
 ```
 
