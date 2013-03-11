@@ -92,7 +92,7 @@ That’s all that is needed for the JotTouchSDK to start sending stylus events t
 - - -
 
 
-##Default Pressure Value
+## <a name="defaultPressure"/>Default Pressure Value
 
 When the SDK reports a stylus event, it will include the stylus tip pressure value between 0 and 2047. However, when a stylus is not connected to the SDK, you can decide what pressure value that the SDK should report.
 
@@ -115,7 +115,7 @@ The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot 
 When palm rejection is enabled, only events that are known to be Jot Touch stylus events will be reported by the SDK and sent to the palmRejectorDelegate of the JotStylusManager. When palm rejection is disabled, all touch events will be reported as stylus events, and will all share the same pressure value of the connected Jot Touch.
 
 
-## <a name="configuring"/>Configuring the two Jot Touch buttons
+## <a name="buttons"/>Configuring the two Jot Touch buttons
 
 
 To set up an action for the buttons, add the following code when your application initializes, usually in your root view controller:
