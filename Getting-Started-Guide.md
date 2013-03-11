@@ -14,7 +14,7 @@ $ git clone git@github.com:Adonit/JotTouchSDK.git
 ##Adding the JotTouchSDK to your project
 After downloading the SDK, copy the included JotTouchSDK.framework into your project’s folder.
 
-Building your app with the Jot Touch SDK
+###Building your app with the Jot Touch SDK
 
 Next, it’s time to link the JotTouchSDK framework to your app. To do that, select your project’s name in the Project Navigator in Xcode (1), then select your app’s target (2), then choose Build Phases from the top bar navigation (3), and finally press the + button to link a new framework to your project (4).
 
