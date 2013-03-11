@@ -1,6 +1,6 @@
 #Getting Started with the Jot Touch SDK
 
-###Download the JotTouchSDK
+##Download the JotTouchSDK
 
 You can download the latest version of the JotTouchSDK from:
 
