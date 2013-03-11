@@ -42,7 +42,7 @@ Now you’re ready to start using the JotTouchSDK!
 ###Including the JotTouchSDK
 To use the JotTouchSDK from any of our project’s source files, simply include the JotStylusManager from the SDK’s folder:
 
-```objective-c.
+```objectivec.
 #import <JotTouchSDK/JotStylusManager.h>
 ```
 
