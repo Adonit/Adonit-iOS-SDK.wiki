@@ -1,9 +1,15 @@
 [Importing the JotTouchSDK](#wiki-heading1)
+
 [Download the JotTouchSDK](#wiki-heading1)
+
 [Adding the JotTouchSDK to your project](#wiki-heading1)
+
 [Building your app with the Jot Touch SDK](#wiki-heading1)
+
 [Compiling the project with the JotTouchSDK](#wiki-heading1)
+
 [Including the JotTouchSDK](#wiki-heading1)
+
 [Enable the JotTouchSDK](#wiki-heading1)
 [Register Your Drawing UIView](#wiki-heading1)
 [Configuring the JotTouchSDK](#wiki-heading1)
