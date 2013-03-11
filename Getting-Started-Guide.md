@@ -49,13 +49,13 @@ To use the JotTouchSDK from any of our project’s source files, simply include 
 ###Enable the JotTouchSDK
 Before you can connect to a Jot Touch stylus, you’ll need to explicitly enable the SDK from within your application. By default, the JotTouchSDK is disabled. This call will enable the SDK to listen for stylus connections over Bluetooth.
 
-```objective-c
+```objectivec
 [[JotStylusManager sharedInstance] setEnabled:YES];
 ```
 
 To re-disable the SDK after enabling, simply:
 
-```objective-c.
+```objectivec
 [[JotStylusManager sharedInstance] setEnabled:NO];
 ```
 
@@ -64,7 +64,7 @@ When the JotSDK is disabled, it will never send any calls to the delegates you s
 ###Register Your Drawing UIView
 In order for the JotTouchSDK to determine which of the touch events belong to a finger or stylus, it needs to intercept the UITouch events on your UIView. To register your view so that the JotTouchSDK can listen to these events, call the registerView: method on the JotStylusManager, as below:
 
-```objective-c.
+```objectivec
 [[JotStylusManager sharedInstance] registerView:yourDrawingView]
 ```
 
@@ -74,7 +74,7 @@ That’s all that is needed for the JotTouchSDK to start sending stylus events t
 ###Default Pressure Value
 When the SDK reports a stylus event, it will include the stylus tip pressure value between 0 and 2047. However, when a stylus is not connected to the SDK, you can decide what pressure value that the SDK should report.
 
-```objective-c.
+```objectivec
 [[JotStylusManager sharedInstance] setUnconnectedPressure:1024];
 ```
 
@@ -83,7 +83,7 @@ This is particularly useful if you are using the pressure value to help determin
 ###Palm Rejection
 The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot Touch stylus is connected. To enable palm rejection:
 
-```objective-c.
+```objectivec
 [[JotStylusManager sharedInstance] setRejectMode:YES];
 ```
 
@@ -92,7 +92,7 @@ When palm rejection is enabled, only events that are known to be Jot Touch stylu
 ###Configuring the two Jot Touch buttons
 To set up an action for the buttons, add the following code when your application initializes, usually in your root view controller:
 
-```objective-c.
+```objectivec
     [[JotStylusManager sharedInstance] addShortcutOptionButton1Default: [[JotShortcut alloc]
                                     initWithShortDescription:@"Undo"
                                     key:@"undo"
@@ -102,7 +102,7 @@ To set up an action for the buttons, add the following code when your applicatio
 
 There is a parallel method for the 2nd button beginning with 
 
-```objective-c.
+```objectivec
 addShortcutOptionButton2Default:.
 ```
 
@@ -119,7 +119,7 @@ The JotTouchSDK categorizes each UITouch on a registered view as either a palm, 
 
 Many applications may add additional gestures to their drawing UIView, such as a pinch-to-zoom gesture. If the user rests their palm on the screen, these gestures might be triggered accidentally. The JotTouchSDK also notifies the palmRejectorDelegate when any additional gestures should be disabled. This is based on both when the palm is detected as well as when the user is actively drawing with the Jot stylus.
 
-```objective-c.
+```objectivec
 #pragma mark - PalmRejectionDelegate
 
 -(void)jotStylusTouchBegan: (NSSet*) jotTouches{
@@ -152,13 +152,13 @@ Jot palm rejection can also be optimized for left vs right handed users. The SDK
 ###Listen for Stylus Connection Events
 Whenever a Jot Touch stylus connects or disconnects from the SDK, events are sent to the JotStylusManager’s connectionDelegate. To setup a connection delegate, simply set the property on the manager itself:
 
-```objective-c.
+```objectivec
 [[JotStylusManager sharedInstance] setConnectionDelegate:myDelegate];
 ```
 
 The delegate must conform to the StylusConnectionDelegate protocol:
 
-```
+```objectivec
 #pragma mark - StylusConnectionDelegate
 
 -(void)jotStylusConnected: (id <StylusConnection>)conn{
@@ -181,7 +181,7 @@ The Jot Touch SDK also provides a default settings panel to let the user easily 
 
 To show the settings panel, simply add the JotSettingsViewController to a UIPopoverController:
 
-```objective-c.
+```objectivec
 SettingsViewController* settings = [[SettingsViewController alloc] init];
 if(popoverController){
 [popoverController dismissPopoverAnimated:NO];
@@ -192,4 +192,3 @@ popover = [[UIPopoverController alloc] initWithContentViewController:settings];
 ```
 
 This will show a panel that will let the user enable or disable the SDK, as well as check the battery level of their Jot and set palm rejection and shortcut button preferences.
-
