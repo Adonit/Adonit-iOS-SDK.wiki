@@ -9,7 +9,7 @@
 - [Jot Settings Panel](#wiki-heading1)
 
 #Importing the JotTouchSDK
-
+- - -
 ##Download the JotTouchSDK
 
 You can download the latest version of the JotTouchSDK from:
@@ -48,7 +48,8 @@ After you are done, your project should be linking against at least these 3 fram
 
 Now you’re ready to start using the JotTouchSDK!
 
-## # <a name="heading1"/> Compiling the project with the JotTouchSDK
+<a name="heading1"/> Compiling the project with the JotTouchSDK
+- - -
 ###Including the JotTouchSDK
 To use the JotTouchSDK from any of our project’s source files, simply include the JotStylusManager from the SDK’s folder:
 
