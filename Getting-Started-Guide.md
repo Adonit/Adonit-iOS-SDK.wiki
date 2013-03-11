@@ -1,4 +1,4 @@
-**_Please note, this guide is a work in progress and may be tweaked over the next few weeks. Please, let us know your your thoughts on what is and is not working by submitting an issue with the tag "getting started guide" to the project._**
+**_Please note, this guide is a work in progress. let us know your your thoughts on what is and is not working by submitting an issue with the tag "getting started guide" to the project._**
 
 _**- Team Adonit.**_ 
 
