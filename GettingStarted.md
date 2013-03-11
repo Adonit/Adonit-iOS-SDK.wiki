@@ -16,7 +16,7 @@ Building your app with the Jot Touch SDK
 
 Next, it’s time to link the JotTouchSDK framework to your app. To do that, select your project’s name in the Project Navigator in Xcode (1), then select your app’s target (2), then choose Build Phases from the top bar navigation (3), and finally press the + button to link a new framework to your project (4).
 
--IMG
+![Adding Dependancies](images/ChooseProject.png)
 
 Choose the Add Other button from the framework modal that appears, and then find and select the JotTouchSDK.framework file from the Finder window.
 
