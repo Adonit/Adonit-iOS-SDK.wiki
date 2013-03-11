@@ -1,15 +1,15 @@
-- [Importing the JotTouchSDK](#wiki-heading1)
-- [Compiling the project with the JotTouchSDK](#wiki-heading1)
-- [Configuring the JotTouchSDK](#wiki-heading1)
-    - [Default Pressure Value](#wiki-heading1)
-    - [Palm Rejection](#wiki-heading1)
-    - [Configuring the two Jot Touch buttons](#wiki-heading1)
-- [Listen for Drawing Events](#wiki-heading1)
-- [Listen for Stylus Connection Events](#wiki-heading1)
-- [Jot Settings Panel](#wiki-heading1)
+- [Importing the JotTouchSDK](#wiki-importing)
+- [Compiling the project with the JotTouchSDK](#wiki-compiling)
+- [Configuring the JotTouchSDK](#wiki-configuring)
+    - [Default Pressure Value](#wiki-defaultPressure)
+    - [Palm Rejection](#wiki-palmRejection)
+    - [Configuring the two Jot Touch buttons](#wiki-buttons)
+- [Listen for Drawing Events](#wiki-drawingEvents)
+- [Listen for Stylus Connection Events](#wiki-connectionEvents)
+- [Jot Settings Panel](#wiki-settingsPannel)
 
 
-#Importing the JotTouchSDK
+# <a name="importing"/> Importing the JotTouchSDK
 - - -
 
 
@@ -52,7 +52,7 @@ After you are done, your project should be linking against at least these 3 fram
 Now you’re ready to start using the JotTouchSDK!
 
 
-#<a name="heading1"/> Compiling the project with the JotTouchSDK
+#<a name="compiling"/> Compiling the project with the JotTouchSDK
 - - -
 
 
@@ -88,7 +88,7 @@ In order for the JotTouchSDK to determine which of the touch events belong to a 
 That’s all that is needed for the JotTouchSDK to start sending stylus events to your delegates.
 
 
-#Configuring the JotTouchSDK
+## <a name="configuring"/> Configuring the JotTouchSDK
 - - -
 
 
@@ -101,7 +101,11 @@ When the SDK reports a stylus event, it will include the stylus tip pressure val
 
 This is particularly useful if you are using the pressure value to help determine the width of a pen stroke, for instance. You can set this unconnected pressure value to a reasonable default value for your algorithm. In this way, you can blindly use the pressure data reported by the SDK regardless of a Jot Touch being connected, and be confident that the value will be appropriate for your width algorithm.
 
-###Palm Rejection
+
+## <a name="palmRejection"/>Palm Rejection
+- - -
+
+
 The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot Touch stylus is connected. To enable palm rejection:
 
 ```objectivec
@@ -110,7 +114,11 @@ The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot 
 
 When palm rejection is enabled, only events that are known to be Jot Touch stylus events will be reported by the SDK and sent to the palmRejectorDelegate of the JotStylusManager. When palm rejection is disabled, all touch events will be reported as stylus events, and will all share the same pressure value of the connected Jot Touch.
 
-###Configuring the two Jot Touch buttons
+
+## <a name="configuring"/>Configuring the two Jot Touch buttons
+- - -
+
+
 To set up an action for the buttons, add the following code when your application initializes, usually in your root view controller:
 
 ```objectivec
@@ -134,7 +142,7 @@ If using the Jot Touch UI elements, you can also configure additional options th
 If the user changes the active shortcut, either through the provided JotSettingsController or otherwise, you can always access the current short.cut through the button1Shortcut and button2Shortcut properties of the JotStylusManager. These properties are readwrite, so you can also set to any JotShortcut.
 
 
-#Listen for Drawing Events
+## <a name="drawingEvents"/> Listen for Drawing Events
 - - -
 
 
@@ -175,7 +183,7 @@ Many applications may add additional gestures to their drawing UIView, such as a
 Jot palm rejection can also be optimized for left vs right handed users. The SDK will default to right handed users, but can be set with the palmRejectionOrientation property on the JotStylusManager.
 
 
-#Listen for Stylus Connection Events
+## <a name="connectionEvents"/>Listen for Stylus Connection Events
 - - -
 
 
@@ -206,7 +214,7 @@ The delegate must conform to the StylusConnectionDelegate protocol:
 ```
 
 
-#Jot Settings Panel
+## <a name="settingsPanel"/>Jot Settings Panel
 - - -
 
 
