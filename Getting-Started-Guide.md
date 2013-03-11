@@ -48,7 +48,7 @@ After you are done, your project should be linking against at least these 3 fram
 
 Now you’re ready to start using the JotTouchSDK!
 
-<a name="heading1"/> Compiling the project with the JotTouchSDK
+#<a name="heading1"/> Compiling the project with the JotTouchSDK
 - - -
 ###Including the JotTouchSDK
 To use the JotTouchSDK from any of our project’s source files, simply include the JotStylusManager from the SDK’s folder:
@@ -81,7 +81,8 @@ In order for the JotTouchSDK to determine which of the touch events belong to a 
 
 That’s all that is needed for the JotTouchSDK to start sending stylus events to your delegates.
 
-##Configuring the JotTouchSDK
+#Configuring the JotTouchSDK
+- - -
 ###Default Pressure Value
 When the SDK reports a stylus event, it will include the stylus tip pressure value between 0 and 2047. However, when a stylus is not connected to the SDK, you can decide what pressure value that the SDK should report.
 
@@ -123,7 +124,8 @@ If using the Jot Touch UI elements, you can also configure additional options th
 
 If the user changes the active shortcut, either through the provided JotSettingsController or otherwise, you can always access the current short.cut through the button1Shortcut and button2Shortcut properties of the JotStylusManager. These properties are readwrite, so you can also set to any JotShortcut.
 
-##Listen for Drawing Events
+#Listen for Drawing Events
+- - -
 The palmRejectorDelegate property on the JotStylusManager handles all stylus drawing notifications.
 
 The JotTouchSDK categorizes each UITouch on a registered view as either a palm, finger, or stylus. If palm rejection is turned on, then only touch events that match a Jot Touch stylus will be forwarded to the delegate. If palm rejection is turned off in the SDK, then every event is considered a stylus event and will be forwarded to the palmRejectorDelegate.
@@ -160,7 +162,8 @@ Many applications may add additional gestures to their drawing UIView, such as a
 
 Jot palm rejection can also be optimized for left vs right handed users. The SDK will default to right handed users, but can be set with the palmRejectionOrientation property on the JotStylusManager.
 
-###Listen for Stylus Connection Events
+#Listen for Stylus Connection Events
+- - -
 Whenever a Jot Touch stylus connects or disconnects from the SDK, events are sent to the JotStylusManager’s connectionDelegate. To setup a connection delegate, simply set the property on the manager itself:
 
 ```objectivec
@@ -187,7 +190,8 @@ The delegate must conform to the StylusConnectionDelegate protocol:
 }
 ```
 
-##Jot Settings Panel
+#Jot Settings Panel
+- - -
 ###Creating a Settings View Controller
 The Jot Touch SDK also provides a default settings panel to let the user easily update their left/right handedness, set their preferred shortcut button behavior, and other options.
 
