@@ -13,3 +13,4 @@ Configuring the JotTouchSDK
 - Listen for Stylus Connection Events
 
 Jot Settings Panel
+- Creating a Settings View Controller
