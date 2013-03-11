@@ -1,6 +1,6 @@
 #Getting Started with the Jot Touch SDK
 
-##Download the JotTouchSDK
+###Download the JotTouchSDK
 
 You can download the latest version of the JotTouchSDK from:
 
@@ -11,7 +11,7 @@ or you can clone the repository directly with:
 $ git clone git@github.com:Adonit/JotTouchSDK.git
 ```
 
-##adding the JotTouchSDK to your project
+##Adding the JotTouchSDK to your project
 After downloading the SDK, copy the included JotTouchSDK.framework into your project’s folder.
 
 Building your app with the Jot Touch SDK
