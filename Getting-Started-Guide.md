@@ -13,7 +13,7 @@
 - - -
 
 
-###Download the JotTouchSDK
+##Download the JotTouchSDK
 
 You can download the latest version of the JotTouchSDK from:
 
@@ -24,10 +24,10 @@ or you can clone the repository directly with:
 $ git clone git@github.com:Adonit/JotTouchSDK.git
 ```
 
-###Adding the JotTouchSDK to your project
+##Adding the JotTouchSDK to your project
 After downloading the SDK, copy the included JotTouchSDK.framework into your project’s folder.
 
-###Building your app with the Jot Touch SDK
+##Building your app with the Jot Touch SDK
 
 Next, it’s time to link the JotTouchSDK framework to your app. To do that, select your project’s name in the Project Navigator in Xcode (1), then select your app’s target (2), then choose Build Phases from the top bar navigation (3), and finally press the + button to link a new framework to your project (4).
 
@@ -56,14 +56,14 @@ Now you’re ready to start using the JotTouchSDK!
 - - -
 
 
-###Including the JotTouchSDK
+##Including the JotTouchSDK
 To use the JotTouchSDK from any of our project’s source files, simply include the JotStylusManager from the SDK’s folder:
 
 ```objectivec
 #import <JotTouchSDK/JotStylusManager.h>
 ```
 
-###Enable the JotTouchSDK
+##Enable the JotTouchSDK
 Before you can connect to a Jot Touch stylus, you’ll need to explicitly enable the SDK from within your application. By default, the JotTouchSDK is disabled. This call will enable the SDK to listen for stylus connections over Bluetooth.
 
 ```objectivec
@@ -78,7 +78,7 @@ To re-disable the SDK after enabling, simply:
 
 When the JotSDK is disabled, it will never send any calls to the delegates you specify on the JotStylusManager.
 
-###Register Your Drawing UIView
+##Register Your Drawing UIView
 In order for the JotTouchSDK to determine which of the touch events belong to a finger or stylus, it needs to intercept the UITouch events on your UIView. To register your view so that the JotTouchSDK can listen to these events, call the registerView: method on the JotStylusManager, as below:
 
 ```objectivec
@@ -92,7 +92,7 @@ That’s all that is needed for the JotTouchSDK to start sending stylus events t
 - - -
 
 
-###Default Pressure Value
+##Default Pressure Value
 
 When the SDK reports a stylus event, it will include the stylus tip pressure value between 0 and 2047. However, when a stylus is not connected to the SDK, you can decide what pressure value that the SDK should report.
 
@@ -103,7 +103,7 @@ When the SDK reports a stylus event, it will include the stylus tip pressure val
 This is particularly useful if you are using the pressure value to help determine the width of a pen stroke, for instance. You can set this unconnected pressure value to a reasonable default value for your algorithm. In this way, you can blindly use the pressure data reported by the SDK regardless of a Jot Touch being connected, and be confident that the value will be appropriate for your width algorithm.
 
 
-### <a name="palmRejection"/>Palm Rejection
+## <a name="palmRejection"/>Palm Rejection
 
 
 The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot Touch stylus is connected. To enable palm rejection:
@@ -115,7 +115,7 @@ The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot 
 When palm rejection is enabled, only events that are known to be Jot Touch stylus events will be reported by the SDK and sent to the palmRejectorDelegate of the JotStylusManager. When palm rejection is disabled, all touch events will be reported as stylus events, and will all share the same pressure value of the connected Jot Touch.
 
 
-### <a name="configuring"/>Configuring the two Jot Touch buttons
+## <a name="configuring"/>Configuring the two Jot Touch buttons
 
 
 To set up an action for the buttons, add the following code when your application initializes, usually in your root view controller:
@@ -217,7 +217,7 @@ The delegate must conform to the StylusConnectionDelegate protocol:
 - - -
 
 
-###Creating a Settings View Controller
+##Creating a Settings View Controller
 
 The Jot Touch SDK also provides a default settings panel to let the user easily update their left/right handedness, set their preferred shortcut button behavior, and other options.
 
