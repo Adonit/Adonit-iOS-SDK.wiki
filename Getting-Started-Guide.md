@@ -4,6 +4,10 @@ _**- Team Adonit.**_
 
 - - - 
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> added intro
 - [Importing the JotTouchSDK](#wiki-importing)
 - [Compiling the project with the JotTouchSDK](#wiki-compiling)
 - [Configuring the JotTouchSDK](#wiki-configuring)
@@ -121,7 +125,7 @@ The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot 
 When palm rejection is enabled, only events that are known to be Jot Touch stylus events will be reported by the SDK and sent to the palmRejectorDelegate of the JotStylusManager. When palm rejection is disabled, all touch events will be reported as stylus events, and will all share the same pressure value of the connected Jot Touch.
 
 
-## <a name="buttons"/>Configuring the two Jot Touch buttons
+## <a name="buttons"/>Configuring the two shortcut buttons
 
 
 To set up an action for the buttons, add the following code when your application initializes, usually in your root view controller:
