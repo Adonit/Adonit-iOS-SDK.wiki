@@ -16,25 +16,23 @@ Building your app with the Jot Touch SDK
 
 Next, it’s time to link the JotTouchSDK framework to your app. To do that, select your project’s name in the Project Navigator in Xcode (1), then select your app’s target (2), then choose Build Phases from the top bar navigation (3), and finally press the + button to link a new framework to your project (4).
 
-![Adding Dependancies](images/ChooseProject.png)
+![How to add frameworks in Xcode - an overview](images/ChooseProject.png)
 
 Choose the Add Other button from the framework modal that appears, and then find and select the JotTouchSDK.framework file from the Finder window.
 
--IMG
+![How to add frameworks in Xcode - selecting a framework](images/AddOther.png)
 
 This will add the JotTouchSDK framework to the list of frameworks that your app will link against when it builds.
 
--IMG
+![How to add frameworks in Xcode - adding a framework](images/LinkJotTouchSDK.png)
 
 This will add the JotTouchSDK framework to the list of frameworks that your app will link against when it builds.
-
--IMG
 
 The JotTouchSDK also requires two other iOS frameworks: AudioToolbox and CoreBluetooth. Press the + button again, and choose these two frameworks from the list provided by the Xcode framework modal.
 
 After you are done, your project should be linking against at least these 3 frameworks:
 
--IMG
+![How to add frameworks in Xcode - viewing linked frameworks](images/LinkedFrameworks.png)
 
 Now you’re ready to start using the JotTouchSDK!
 
