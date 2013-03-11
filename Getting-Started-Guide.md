@@ -42,14 +42,14 @@ Now you’re ready to start using the JotTouchSDK!
 ###Including the JotTouchSDK
 To use the JotTouchSDK from any of our project’s source files, simply include the JotStylusManager from the SDK’s folder:
 
-```objectivec.
+```objectivec
 #import <JotTouchSDK/JotStylusManager.h>
 ```
 
 ###Enable the JotTouchSDK
 Before you can connect to a Jot Touch stylus, you’ll need to explicitly enable the SDK from within your application. By default, the JotTouchSDK is disabled. This call will enable the SDK to listen for stylus connections over Bluetooth.
 
-```objective-c.
+```objective-c
 [[JotStylusManager sharedInstance] setEnabled:YES];
 ```
 
