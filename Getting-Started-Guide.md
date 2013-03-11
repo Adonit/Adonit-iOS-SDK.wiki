@@ -1,5 +1,24 @@
 
-[link to heading 1](#wiki-heading1)
+[Importing the JotTouchSDK](#wiki-heading1)
+- [Download the JotTouchSDK](#wiki-heading1)
+- [Adding the JotTouchSDK to your project](#wiki-heading1)
+- [Building your app with the Jot Touch SDK](#wiki-heading1)
+
+[Compiling the project with the JotTouchSDK](#wiki-heading1)
+- [Including the JotTouchSDK](#wiki-heading1)
+- [Enable the JotTouchSDK](#wiki-heading1)
+- [Register Your Drawing UIView](#wiki-heading1)
+
+[Configuring the JotTouchSDK](#wiki-heading1)
+[Default Pressure Value](#wiki-heading1)
+[Palm Rejection](#wiki-heading1)
+[Configuring the two Jot Touch buttons](#wiki-heading1)
+
+[Listen for Drawing Events](#wiki-heading1)
+
+[Listen for Stylus Connection Events](#wiki-heading1)
+
+[Jot Settings Panel](#wiki-heading1)
 
 #Importing the JotTouchSDK
 
@@ -41,7 +60,7 @@ After you are done, your project should be linking against at least these 3 fram
 
 Now you’re ready to start using the JotTouchSDK!
 
-## # <a name="heading1"/> Compile with the JotTouchSDK
+## # <a name="heading1"/> Compiling the project with the JotTouchSDK
 ###Including the JotTouchSDK
 To use the JotTouchSDK from any of our project’s source files, simply include the JotStylusManager from the SDK’s folder:
 
