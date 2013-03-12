@@ -136,7 +136,7 @@ When the SDK reports a stylus event, it will include the stylus tip pressure val
 
 This is particularly useful if you are using the pressure value to help determine the width of a pen stroke, for instance. You can set this unconnected pressure value to a reasonable default value for your algorithm. In this way, you can blindly use the pressure data reported by the SDK regardless of a Jot Touch being connected, and be confident that the value will be appropriate for your width algorithm.
 
-For each of the below palm rejection delegate methods, an NSSet of JotTouch objects is passed in as the only parameter. Each of the JotTouch objects have their associated pressure value from the stylus, and can also calculate the location of the touch in a UIView.
+For each of the palm rejection delegate methods in the section below, an NSSet of JotTouch objects is passed in as the only parameter. Each of the JotTouch objects have their associated pressure value from the stylus, and can also calculate the location of the touch in a UIView.
 
 The example code below shows how to fetch the pressure data from a JotTouch object, as well as how to get the raw touch data from the stylus at the current moment:
 
