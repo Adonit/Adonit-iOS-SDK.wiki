@@ -127,6 +127,7 @@ The delegate must conform to the StylusConnectionDelegate protocol:
 
 # <a name="palmRejection"/>Enabling and Using Palm Rejection
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+###<a name="enablePalm"/> Enabling Palm Rejection
 
 The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot Touch stylus is connected. To enable palm rejection:
 
