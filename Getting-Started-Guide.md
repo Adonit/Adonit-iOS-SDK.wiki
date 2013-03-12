@@ -58,6 +58,7 @@ After you are done, your project should be linking against at least these 3 fram
 
 Now you’re ready to start using the JotTouchSDK!
 
+![How to add frameworks in Xcode - verifying a framework](images/LinkerFlags.png)
 
 #<a name="compiling"/> Compiling the project with the JotTouchSDK
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
