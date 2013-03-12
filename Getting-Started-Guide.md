@@ -253,7 +253,7 @@ If using the Jot Touch UI elements, you can also configure additional options th
 If the user changes the active shortcut, either through the provided JotSettingsController or otherwise, you can always access the current short.cut through the button1Shortcut and button2Shortcut properties of the JotStylusManager. These properties are readwrite, so you can also set to any JotShortcut.
 
 
-# <a name="settingsPanel"/>Jot Settings Panel
+# <a name="settingsPanel"/>Jot Settings View Controller
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 
 Included in the JotTouchSDK is a setting panel that you may use in your application. It includes the following settings and information.
@@ -265,11 +265,19 @@ Included in the JotTouchSDK is a setting panel that you may use in your applicat
 - Shortcut Button Options
 - Palm Rejection Options (Bluetooth 4.0 styli only) 
 
- If you prefer not to to use this UI the API provides all necessary Methods to create your own. 
+![The Settings Panel](images/SettingsPanel.png)
 
 ###Creating a Settings View Controller
 
-To show the settings panel, simply add the JotSettingsViewController to a UIPopoverController:  
+To create an instance of the Jot Settings View Controller
+```objectivec
+SettingsViewController* settings = [[SettingsViewController alloc] init];
+```
+Optionally, to create an instance of the Jot Settings View Controller with out the SDK on/off switch 
+```objectivec
+SettingsViewController* settings = [[SettingsViewController alloc] init];
+```
+The Jot Settings View Controller will adapt to fit any size view, however we recommend placing it in a pop over such as: 
 
 ```objectivec
 SettingsViewController* settings = [[SettingsViewController alloc] init];
@@ -280,3 +288,6 @@ popover = [[UIPopoverController alloc] initWithContentViewController:settings];
 [popover presentPopoverFromRect:sender.frame inView:self.view permittedArrowDirections:UIPopoverArrowDirectionUp animated:YES];
 [popover setPopoverContentSize:CGSizeMake(300, 400) animated:NO];
 ```
+###Building your own Settings Panel
+
+If you prefer not to to use this UI the API provides all necessary Methods to create your own. 
