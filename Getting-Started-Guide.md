@@ -39,15 +39,13 @@ Next, it’s time to link the JotTouchSDK framework to your app. To do that, sel
 
 ![How to add frameworks in Xcode - an overview](images/ChooseProject.png)
 
-Choose the Add Other button from the framework modal that appears, and then find and select the JotTouchSDK.framework file from the Finder window.
+Choose the "Add Other" button from the framework modal that appears, and then find and select the JotTouchSDK.framework file from the Finder window.
 
 ![How to add frameworks in Xcode - selecting a framework](images/AddOther.png)
 
 This will add the JotTouchSDK framework to the list of frameworks that your app will link against when it builds.
 
 ![How to add frameworks in Xcode - adding a framework](images/LinkJotTouchSDK.png)
-
-This will add the JotTouchSDK framework to the list of frameworks that your app will link against when it builds.
 
 The JotTouchSDK also requires two other iOS frameworks: AudioToolbox and CoreBluetooth. Press the + button again, and choose these two frameworks from the list provided by the Xcode framework modal.
 
@@ -88,7 +86,7 @@ To re-disable the SDK after enabling, simply:
 
 When the JotSDK is disabled, it will never send any calls to the delegates you specify on the JotStylusManager or try and connect to any Jots via bluetooth. 
 
-**After connecting with a Jot for the first time, the Jot Touch SDK will always look for that Jot for the duration the SDK is enabled.** This making reconnecting extremely quick / reliable for the use, however it requires the your application to expose this functionality in one of two ways:
+**After connecting with a Jot for the first time, the Jot Touch SDK will always look for that Jot for the duration the SDK is enabled.** This makes reconnecting extremely quick / reliable for the user, however it requires your application to expose this functionality in one of two ways:
 
 - Expose controls to enable / disable the Jot Touch SDK from the UI. This is required because disabling the Jot Touch SDK clears the preferred stylus.
 - Add an instance of the [Jot Settings View Controller](#wiki-settingsPannel) to your application to manage this for you.
@@ -149,7 +147,7 @@ The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot 
 When palm rejection is enabled, only events that are known to be Jot Touch stylus events will be reported by the SDK and sent to the palmRejectorDelegate of the JotStylusManager. When palm rejection is disabled, all touch events will be reported as stylus events, and will all share the same pressure value of the connected Jot Touch.
 
 _**Note:**_
-_**Palm rejection relies on the orientation of the status bar with in your application, if your application does not support multiple orientations palm rejection may not behave as expected.**_ 
+_**Palm rejection relies on the orientation of the status bar with in your application, if your application does not support multiple orientations, palm rejection may not behave as expected.**_ 
 
 
 ###<a name="drawingEvents"/> Listen for Drawing Events
@@ -298,4 +296,4 @@ popover = [[UIPopoverController alloc] initWithContentViewController:settings];
 ```
 ###Building your own Settings Panel
 
-If you prefer not to to use this UI the [API](https://github.com/Adonit/JotTouchSDK/wiki/API) provides all necessary Methods to create your own. 
+If you prefer not to to use the Settings View Controller the [API](https://github.com/Adonit/JotTouchSDK/wiki/API) provides all necessary Methods to create your own settings panel. 
