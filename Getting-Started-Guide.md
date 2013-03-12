@@ -3,15 +3,9 @@
 _**- Team Adonit.**_ 
 
 - - - 
-<<<<<<< HEAD
 
-<<<<<<< HEAD
-=======
-=======
 ### Table of Contents
->>>>>>> reordered
 
->>>>>>> added intro
 - [Importing the JotTouchSDK](#wiki-importing)
 - [Compiling the project with the JotTouchSDK](#wiki-compiling)
 - [Listen for Stylus Connection Events](#wiki-connectionEvents)
@@ -223,17 +217,8 @@ If using the Jot Touch UI elements, you can also configure additional options th
 If the user changes the active shortcut, either through the provided JotSettingsController or otherwise, you can always access the current short.cut through the button1Shortcut and button2Shortcut properties of the JotStylusManager. These properties are readwrite, so you can also set to any JotShortcut.
 
 
-
-
-
-
-<<<<<<< HEAD
-# <a name="settingsPannel"/>Jot Settings Panel
-- - -
-=======
 # <a name="settingsPanel"/>Jot Settings Panel
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
->>>>>>> reordered
 
 
 ###Creating a Settings View Controller
