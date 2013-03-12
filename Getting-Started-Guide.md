@@ -180,7 +180,7 @@ Jot palm rejection can also be optimized for left vs right handed users. The SDK
 # <a name="Pressure"/>Listening for Pressure Values
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 
-For each of the palm rejection delegate methods in the section below, an NSSet of JotTouch objects is passed in as the only parameter. Each of the JotTouch objects remember their own associated pressure value from the stylus, and can also calculate the location of the touch in a UIView.
+For each of the palm rejection delegate methods in the section above, an NSSet of JotTouch objects is passed in as the only parameter. Each of the JotTouch objects remember their own associated pressure value from the stylus, and can also calculate the location of the touch in a UIView.
 
 The example code below shows how to fetch the pressure data from a JotTouch object, as well as how to find the location of the stylus in a UIView.
 
@@ -210,7 +210,7 @@ However, if you want to know the pressure value of the stylus _right now_, regar
     // at this moment, simply ask the JotStylusManager
     uint rawPressure = [[JotStylusManager sharedInstance] getPressure];
 ```
-
+###Setting a Default Pressure
 When the SDK reports a stylus event, it will include the stylus tip pressure value between 0 and 2047. However, when a stylus is not connected to the SDK, you can decide what pressure value that the SDK should report.
 
 ```objectivec
