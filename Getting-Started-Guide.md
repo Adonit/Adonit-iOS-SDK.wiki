@@ -128,17 +128,9 @@ The delegate must conform to the StylusConnectionDelegate protocol:
 # <a name="Pressure"/>Listening for Pressure Values
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 
-When the SDK reports a stylus event, it will include the stylus tip pressure value between 0 and 2047. However, when a stylus is not connected to the SDK, you can decide what pressure value that the SDK should report.
+For each of the palm rejection delegate methods in the section below, an NSSet of JotTouch objects is passed in as the only parameter. Each of the JotTouch objects remember their own associated pressure value from the stylus, and can also calculate the location of the touch in a UIView.
 
-```objectivec
-[[JotStylusManager sharedInstance] setUnconnectedPressure:1024];
-```
-
-This is particularly useful if you are using the pressure value to help determine the width of a pen stroke, for instance. You can set this unconnected pressure value to a reasonable default value for your algorithm. In this way, you can blindly use the pressure data reported by the SDK regardless of a Jot Touch being connected, and be confident that the value will be appropriate for your width algorithm.
-
-For each of the palm rejection delegate methods in the section below, an NSSet of JotTouch objects is passed in as the only parameter. Each of the JotTouch objects have their associated pressure value from the stylus, and can also calculate the location of the touch in a UIView.
-
-The example code below shows how to fetch the pressure data from a JotTouch object, as well as how to get the raw touch data from the stylus at the current moment:
+The example code below shows how to fetch the pressure data from a JotTouch object, as well as how to find the location of the stylus in a UIView.
 
 ```objectivec
 -(void)jotStylusTouchMoved:(NSSet*)jotTouches{
@@ -152,14 +144,29 @@ The example code below shows how to fetch the pressure data from a JotTouch obje
     // to the exact location of the Jot stylus.
     CGPoint locationInView = [anyJotTouch locationInView:self];
 
-    // You can also easily get the raw UITouch object associated with the JotTouch
+    // You can also easily get UIKit's UITouch object associated with the JotTouch
     UITouch* rawTouch = anyJotTouch.touch;
+}
+```
 
+Each JotTouch object remembers the pressure of the stylus at its own touch moment. So even if you save the JotTouch object and ask it about the pressure data seconds or minutes after the touch has occurred, it will still report the correct pressure data for that touch.
+
+However, if you want to know the pressure value of the stylus _right now_, regardless of any touch events, then you can also ask the JotStylusManager directly. The JotStylusManager will return the value of the stylus pressure at the current moment, even if there is no associated touch object.
+
+```objective-c
     // Lastly, if you want the raw pressure data of the stylus
     // at this moment, simply ask the JotStylusManager
     uint rawPressure = [[JotStylusManager sharedInstance] getPressure];
-}
 ```
+
+When the SDK reports a stylus event, it will include the stylus tip pressure value between 0 and 2047. However, when a stylus is not connected to the SDK, you can decide what pressure value that the SDK should report.
+
+```objectivec
+[[JotStylusManager sharedInstance] setUnconnectedPressure:1024];
+```
+
+This is particularly useful if you are using the pressure value to help determine the width of a pen stroke, for instance. You can set this unconnected pressure value to a reasonable default value for your algorithm. In this way, you can blindly use the pressure data reported by the SDK regardless of a Jot Touch being connected, and be confident that the value will be appropriate for your width algorithm.
+
 
 # <a name="palmRejection"/>Enabling and Using Palm Rejection
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
