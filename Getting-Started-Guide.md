@@ -136,6 +136,26 @@ When the SDK reports a stylus event, it will include the stylus tip pressure val
 
 This is particularly useful if you are using the pressure value to help determine the width of a pen stroke, for instance. You can set this unconnected pressure value to a reasonable default value for your algorithm. In this way, you can blindly use the pressure data reported by the SDK regardless of a Jot Touch being connected, and be confident that the value will be appropriate for your width algorithm.
 
+For each of the below palm rejection delegate methods, an NSSet of JotTouch objects is passed in as the only parameter. Each of the JotTouch objects have their associated pressure value from the stylus, and can also calculate the location of the touch in a UIView.
+
+The example code below shows how to fetch the pressure data from a JotTouch object, as well as how to get the raw touch data from the stylus at the current moment:
+
+```objectivec
+-(void)jotStylusTouchMoved:(NSSet*)jotTouches{
+    JotTouch* anyJotTouch = [jotTouches anyObject];
+    // pressure is between 0 and 2047 inclusive
+    uint pressureValue = anyJotTouch.pressure;
+    // the JotTouch object can calculate the position of the touch
+    // more accurately than a UITouch object, since this is calibrated
+    // to the exact location of the Jot stylus.
+    CGPoint locationInView = [anyJotTouch locationInView:self];
+    // You can also easily get the raw UITouch object associated with the JotTouch
+    UITouch* rawTouch = anyJotTouch.touch;
+    // Lastly, if you want the raw pressure data of the stylus
+    // at this moment, simply ask the JotStylusManager
+    uint rawPressure = [[JotStylusManager sharedInstance] getPressure];
+}
+```
 
 # <a name="palmRejection"/>Enabling and Using Palm Rejection
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
@@ -147,6 +167,7 @@ The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot 
 ```
 
 When palm rejection is enabled, only events that are known to be Jot Touch stylus events will be reported by the SDK and sent to the palmRejectorDelegate of the JotStylusManager. When palm rejection is disabled, all touch events will be reported as stylus events, and will all share the same pressure value of the connected Jot Touch.
+
 
 ###<a name="drawingEvents"/> Listen for Drawing Events
 
@@ -181,27 +202,6 @@ Many applications may add additional gestures to their drawing UIView, such as a
 -(void)jotSuggestsToEnableGestures{
     // The user’s palm has lifted and drawing has stopped, so it is
     // safe to re-enable any other gestures on the UIView
-}
-```
-
-For each of the above methods, an NSSet of JotTouch objects is passed in as the only parameter. Each of the JotTouch objects have their associated pressure value from the stylus, and can also calculate the location of the touch in a UIView.
-
-The example code below shows how to fetch the pressure data from a JotTouch object, as well as how to get the raw touch data from the stylus at the current moment:
-
-```objectivec
--(void)jotStylusTouchMoved:(NSSet*)jotTouches{
-    JotTouch* anyJotTouch = [jotTouches anyObject];
-    // pressure is between 0 and 2047 inclusive
-    uint pressureValue = anyJotTouch.pressure;
-    // the JotTouch object can calculate the position of the touch
-    // more accurately than a UITouch object, since this is calibrated
-    // to the exact location of the Jot stylus.
-    CGPoint locationInView = [anyJotTouch locationInView:self];
-    // You can also easily get the raw UITouch object associated with the JotTouch
-    UITouch* rawTouch = anyJotTouch.touch;
-    // Lastly, if you want the raw pressure data of the stylus
-    // at this moment, simply ask the JotStylusManager
-    uint rawPressure = [[JotStylusManager sharedInstance] getPressure];
 }
 ```
 
