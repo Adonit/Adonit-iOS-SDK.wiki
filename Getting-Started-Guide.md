@@ -269,11 +269,11 @@ Included in the JotTouchSDK is a setting panel that you may use in your applicat
 
 ###Creating a Settings View Controller
 
-To create an instance of the Jot Settings View Controller
+To creating an instance of the Jot Settings View Controller.
 ```objectivec
 SettingsViewController* settings = [[SettingsViewController alloc] init];
 ```
-Optionally, to create an instance of the Jot Settings View Controller with out the SDK on/off switch 
+Optionally, to create an instance of the Jot Settings View Controller without the SDK on/off switch.
 ```objectivec
 SettingsViewController* settings = [[SettingsViewController alloc] init];
 ```
@@ -290,4 +290,4 @@ popover = [[UIPopoverController alloc] initWithContentViewController:settings];
 ```
 ###Building your own Settings Panel
 
-If you prefer not to to use this UI the API provides all necessary Methods to create your own. 
+If you prefer not to to use this UI the [API](https://github.com/Adonit/JotTouchSDK/wiki/API) provides all necessary Methods to create your own. 
