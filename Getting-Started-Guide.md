@@ -56,16 +56,19 @@ After you are done, your project should be linking against at least these 3 fram
 
 ![How to add frameworks in Xcode - viewing linked frameworks](images/LinkedFrameworks.png)
 
-Now you’re ready to start using the JotTouchSDK!
+Lastly, you'll need to set the "Other Linker Flags" in your project's build settings. To edit, simply add "-ObjC" and "-all_load" to the linker flags as shown below:
 
 ![How to add frameworks in Xcode - verifying a framework](images/LinkerFlags.png)
+
+Now you’re ready to start using the JotTouchSDK!
+
 
 #<a name="compiling"/> Compiling the project with the JotTouchSDK
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 
 
 ###Including the JotTouchSDK
-To use the JotTouchSDK from any of our project’s source files, simply include the JotStylusManager from the SDK’s folder:
+To use the JotTouchSDK from any of your project’s source files, simply include the JotStylusManager from the SDK’s folder:
 
 ```objectivec
 #import <JotTouchSDK/JotStylusManager.h>
