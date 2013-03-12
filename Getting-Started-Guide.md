@@ -12,7 +12,6 @@ _**- Team Adonit.**_
 add ux here
 - [Listening for Pressure Data](#wiki-Pressure)
 - [Enabeling Palm Rejection](#wiki-palmRejection)
-add draawing events here
 - [Configuring the shortcut buttons](#wiki-buttons)
 - [Adding the Jot Settings Panel](#wiki-settingsPannel)
 
