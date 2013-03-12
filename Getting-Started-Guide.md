@@ -129,6 +129,8 @@ The delegate must conform to the StylusConnectionDelegate protocol:
 }
 ```
 
+For the best experience, we recommend showing the connection status in your application's UI at all times.
+
 # <a name="palmRejection"/>Enabling and Using Palm Rejection
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 ###<a name="enablePalm"/> Enabling Palm Rejection
