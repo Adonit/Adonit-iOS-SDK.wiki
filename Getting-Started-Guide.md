@@ -159,16 +159,16 @@ Many applications may add additional gestures to their drawing UIView, such as a
 ```objectivec
 #pragma mark - PalmRejectionDelegate
 
--(void)jotStylusTouchBegan: (NSSet*) jotTouches{
+-(void)jotStylusTouchBegan:(NSSet*)jotTouches{
     // a Jot stylus has begun to draw on the screen
 }
--(void)jotStylusTouchMoved: (NSSet*) jotTouches{
+-(void)jotStylusTouchMoved:(NSSet*)jotTouches{
     // a Jot stylus is moving on the screen
 }
--(void)jotStylusTouchEnded: (NSSet*) jotTouches{
+-(void)jotStylusTouchEnded:(NSSet*)jotTouches{
     // a Jot stylus has ended normally on the screen
 }
--(void)jotStylusTouchCancelled: (NSSet*) jotTouches{
+-(void)jotStylusTouchCancelled:(NSSet*)jotTouches{
     // a stylus event has been cancelled on the screen
 }
 -(void)jotSuggestsToDisableGestures{
@@ -184,23 +184,25 @@ Many applications may add additional gestures to their drawing UIView, such as a
 }
 ```
 
-For each of the above methods, an `NSSet` of `JotTouch` objects is passed in as the only parameter. Each of the JotTouch objects have their associated pressure value from the stylus, and can also calculate the location of the touch in a UIView.
+For each of the above methods, an NSSet of JotTouch objects is passed in as the only parameter. Each of the JotTouch objects have their associated pressure value from the stylus, and can also calculate the location of the touch in a UIView.
 
 The example code below shows how to fetch the pressure data from a JotTouch object, as well as how to get the raw touch data from the stylus at the current moment:
 
 ```objectivec
-JotTouch* anyJotTouch = [jotTouches anyObject];
-// pressure is between 0 and 2047 inclusive
-uint pressureValue = anyJotTouch.pressure;
-// the JotTouch object can calculate the position of the touch
-// more accurately than a UITouch object, since this is calibrated
-// to the exact location of the Jot stylus.
-CGPoint locationInView = [anyJotTouch locationInView:self];
-// You can also easily get the raw UITouch object associated with the JotTouch
-UITouch* rawTouch = anyJotTouch.touch;
-// Lastly, if you want the raw pressure data of the stylus
-// at this moment, simply ask the JotStylusManager
-[[JotStylusManager sharedInstance] getPressure];
+-(void)jotStylusTouchMoved:(NSSet*)jotTouches{
+    JotTouch* anyJotTouch = [jotTouches anyObject];
+    // pressure is between 0 and 2047 inclusive
+    uint pressureValue = anyJotTouch.pressure;
+    // the JotTouch object can calculate the position of the touch
+    // more accurately than a UITouch object, since this is calibrated
+    // to the exact location of the Jot stylus.
+    CGPoint locationInView = [anyJotTouch locationInView:self];
+    // You can also easily get the raw UITouch object associated with the JotTouch
+    UITouch* rawTouch = anyJotTouch.touch;
+    // Lastly, if you want the raw pressure data of the stylus
+    // at this moment, simply ask the JotStylusManager
+    uint rawPressure = [[JotStylusManager sharedInstance] getPressure];
+}
 ```
 
 Jot palm rejection can also be optimized for left vs right handed users. The SDK will default to right handed users, but can be set with the palmRejectionOrientation property on the JotStylusManager.
