@@ -91,8 +91,8 @@ When the JotSDK is disabled, it will never send any calls to the delegates you s
 _**Note:**_
 _**After connecting with a Jot for the first time, the Jot Touch SDK will always look for that Jot for the duration the SDK is enabled. This making reconnecting extremely quick / reliable for the use, however it requires the your application to expose this functionality in one of two ways:**_
 
-_**- Expose controls to enable / disable the Jot Touch SDK from the UI. This is required because disabling the Jot Touch SDK clears the preferred stylus.**_
-_**-Add an instance of the Jot Settings View Controller to your application to manage this for you.**_
+- _**Expose controls to enable / disable the Jot Touch SDK from the UI. This is required because disabling the Jot Touch SDK clears the preferred stylus.**_
+- _**Add an instance of the Jot Settings View Controller to your application to manage this for you.**_
 
 ###Register Your Drawing UIView
 In order for the JotTouchSDK to determine which of the touch events belong to a finger or stylus, it needs to intercept the UITouch events on your UIView. To register your view so that the JotTouchSDK can listen to these events, call the registerView: method on the JotStylusManager, as below:
