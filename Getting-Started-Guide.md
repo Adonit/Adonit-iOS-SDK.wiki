@@ -165,7 +165,7 @@ When the SDK reports a stylus event, it will include the stylus tip pressure val
 [[JotStylusManager sharedInstance] setUnconnectedPressure:1024];
 ```
 
-This is particularly useful if you are using the pressure value to help determine the width of a pen stroke, for instance. You can set this unconnected pressure value to a reasonable default value for your algorithm. In this way, you can blindly use the pressure data reported by the SDK regardless of a Jot Touch being connected, and be confident that the value will be appropriate for your width algorithm.
+This is particularly useful if you are using the pressure value to help determine the width of a pen stroke, for instance. You can set this unconnected pressure value to a reasonable default value for your algorithm. In this way, you can blindly use the pressure data reported by the SDK regardless of a Jot Touch stylus being connected, and be confident that the value will be appropriate for your width algorithm.
 
 
 # <a name="palmRejection"/>Enabling and Using Palm Rejection
