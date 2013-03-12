@@ -102,6 +102,8 @@ That’s all that is needed for the JotTouchSDK to start sending stylus events t
 # <a name="connectionEvents"/>Listen for Stylus Connection Events
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 
+_**For the best experience, we recommend showing the connection status in your application's UI at all times.**_
+
 
 Whenever a Jot Touch stylus connects or disconnects from the SDK, events are sent to the JotStylusManager’s connectionDelegate. To setup a connection delegate, simply set the property on the manager itself:
 
@@ -129,7 +131,6 @@ The delegate must conform to the StylusConnectionDelegate protocol:
 }
 ```
 
-For the best experience, we recommend showing the connection status in your application's UI at all times.
 
 # <a name="palmRejection"/>Enabling and Using Palm Rejection
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
