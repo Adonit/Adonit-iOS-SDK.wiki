@@ -9,7 +9,6 @@ _**- Team Adonit.**_
 - [Importing the JotTouchSDK](#wiki-importing)
 - [Compiling the project with the JotTouchSDK](#wiki-compiling)
 - [Listening for Stylus Connection Events](#wiki-connectionEvents)
-add ux here
 - [Enabling Palm Rejection](#wiki-palmRejection)
 - [Listening for Pressure Data](#wiki-Pressure)
 - [Configuring the shortcut buttons](#wiki-buttons)
