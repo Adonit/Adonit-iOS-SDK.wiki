@@ -8,10 +8,10 @@ _**- Team Adonit.**_
 
 - [Importing the JotTouchSDK](#wiki-importing)
 - [Compiling the project with the JotTouchSDK](#wiki-compiling)
-- [Listen for Stylus Connection Events](#wiki-connectionEvents)
+- [Listening for Stylus Connection Events](#wiki-connectionEvents)
 add ux here
 - [Listening for Pressure Data](#wiki-Pressure)
-- [Enabeling Palm Rejection](#wiki-palmRejection)
+- [Enabling Palm Rejection](#wiki-palmRejection)
 - [Configuring the shortcut buttons](#wiki-buttons)
 - [Adding the Jot Settings Panel](#wiki-settingsPannel)
 
@@ -241,4 +241,3 @@ popover = [[UIPopoverController alloc] initWithContentViewController:settings];
 [popover presentPopoverFromRect:sender.frame inView:self.view permittedArrowDirections:UIPopoverArrowDirectionUp animated:YES];
 [popover setPopoverContentSize:CGSizeMake(300, 400) animated:NO];
 ```
-
