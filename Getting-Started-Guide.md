@@ -143,6 +143,9 @@ The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot 
 
 When palm rejection is enabled, only events that are known to be Jot Touch stylus events will be reported by the SDK and sent to the palmRejectorDelegate of the JotStylusManager. When palm rejection is disabled, all touch events will be reported as stylus events, and will all share the same pressure value of the connected Jot Touch.
 
+_**Note:**_
+_**Palm rejection relies on the orientation of the status bar with in your application, if your application does not support multiple orientations palm rejection may not behave as expected.**_ 
+
 
 ###<a name="drawingEvents"/> Listen for Drawing Events
 
