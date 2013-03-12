@@ -1,4 +1,4 @@
-**_Please note, this guide is a work in progress. Let us know your your thoughts by submitting an issue with the label "getting started guide" to the project._**
+**_This guide is a work in progress. Let us know your your thoughts by submitting an issue with the label "getting started guide" to the project._**
 
 _**- Team Adonit.**_ 
 
@@ -10,8 +10,7 @@ _**- Team Adonit.**_
 - [Compiling the project with the JotTouchSDK](#wiki-compiling)
 - [Listen for Stylus Connection Events](#wiki-connectionEvents)
 add ux here
-and add pressure data
-- [Setting A Default Pressure Value](#wiki-defaultPressure)
+- [Listening for Pressure Data](#wiki-Pressure)
 - [Enabeling Palm Rejection](#wiki-palmRejection)
 add draawing events here
 - [Configuring the shortcut buttons](#wiki-buttons)
@@ -127,7 +126,7 @@ The delegate must conform to the StylusConnectionDelegate protocol:
 }
 ```
 
-# <a name="defaultPressure"/>Default Pressure Value
+# <a name="Pressure"/>Listening for Pressure Values
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 
 When the SDK reports a stylus event, it will include the stylus tip pressure value between 0 and 2047. However, when a stylus is not connected to the SDK, you can decide what pressure value that the SDK should report.
@@ -142,7 +141,6 @@ This is particularly useful if you are using the pressure value to help determin
 # <a name="palmRejection"/>Enabling and Using Palm Rejection
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 
-
 The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot Touch stylus is connected. To enable palm rejection:
 
 ```objectivec
@@ -151,7 +149,7 @@ The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot 
 
 When palm rejection is enabled, only events that are known to be Jot Touch stylus events will be reported by the SDK and sent to the palmRejectorDelegate of the JotStylusManager. When palm rejection is disabled, all touch events will be reported as stylus events, and will all share the same pressure value of the connected Jot Touch.
 
-## <a name="drawingEvents"/> Listen for Drawing Events
+###<a name="drawingEvents"/> Listen for Drawing Events
 
 The palmRejectorDelegate property on the JotStylusManager handles all stylus drawing notifications.
 
@@ -220,12 +218,20 @@ If the user changes the active shortcut, either through the provided JotSettings
 # <a name="settingsPanel"/>Jot Settings Panel
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 
+Included in the JotTouchSDK is a setting panel that you may use in your application. It includes the following settings and information.
+
+- Jot Touch SDK on/off (optional)
+- Connection Status
+- Battery Level (Bluetooth 4.0 styli only) 
+- Support Links
+- Shortcut Button Options
+- Palm Rejection Options (Bluetooth 4.0 styli only) 
+
+ If you prefer not to to use this UI the API provides all necessary Methods to create your own. 
 
 ###Creating a Settings View Controller
 
-The Jot Touch SDK also provides a default settings panel to let the user easily update their left/right handedness, set their preferred shortcut button behavior, and other options.
-
-To show the settings panel, simply add the JotSettingsViewController to a UIPopoverController:
+To show the settings panel, simply add the JotSettingsViewController to a UIPopoverController:  
 
 ```objectivec
 SettingsViewController* settings = [[SettingsViewController alloc] init];
@@ -237,4 +243,3 @@ popover = [[UIPopoverController alloc] initWithContentViewController:settings];
 [popover setPopoverContentSize:CGSizeMake(300, 400) animated:NO];
 ```
 
-This will show a panel that will let the user enable or disable the SDK, as well as check the battery level of their Jot and set palm rejection and shortcut button preferences.
