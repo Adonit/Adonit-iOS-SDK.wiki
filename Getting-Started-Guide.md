@@ -279,16 +279,16 @@ Included in the JotTouchSDK is a setting panel that you may use in your applicat
 
 To creating an instance of the Jot Settings View Controller.
 ```objectivec
-SettingsViewController* settings = [[SettingsViewController alloc] initWithSwitch: YES];
+SettingsViewController* settings = [[SettingsViewController alloc] initWithOnOffSwitch: YES];
 ```
 Optionally, to create an instance of the Jot Settings View Controller without the SDK on/off switch.
 ```objectivec
-SettingsViewController* settings = [[SettingsViewController alloc] initWithSwitch: NO];
+SettingsViewController* settings = [[SettingsViewController alloc] initWithOnOffSwitch: NO];
 ```
 The Jot Settings View Controller will adapt to fit any size view, however we recommend placing it in a pop over such as: 
 
 ```objectivec
-SettingsViewController* settings = [[SettingsViewController alloc] initWithSwitch: YES];
+SettingsViewController* settings = [[SettingsViewController alloc] initWithOnOffSwitch: YES];
 if(popoverController){
 [popoverController dismissPopoverAnimated:NO];
 }
