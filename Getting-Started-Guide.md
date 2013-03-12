@@ -143,14 +143,18 @@ The example code below shows how to fetch the pressure data from a JotTouch obje
 ```objectivec
 -(void)jotStylusTouchMoved:(NSSet*)jotTouches{
     JotTouch* anyJotTouch = [jotTouches anyObject];
+
     // pressure is between 0 and 2047 inclusive
     uint pressureValue = anyJotTouch.pressure;
+
     // the JotTouch object can calculate the position of the touch
     // more accurately than a UITouch object, since this is calibrated
     // to the exact location of the Jot stylus.
     CGPoint locationInView = [anyJotTouch locationInView:self];
+
     // You can also easily get the raw UITouch object associated with the JotTouch
     UITouch* rawTouch = anyJotTouch.touch;
+
     // Lastly, if you want the raw pressure data of the stylus
     // at this moment, simply ask the JotStylusManager
     uint rawPressure = [[JotStylusManager sharedInstance] getPressure];
