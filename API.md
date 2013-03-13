@@ -40,7 +40,7 @@ JotPreferredStylusBT21
 JotPreferredStylusBT40
 JotNoPreferredStylus
 ```	
-##Methods:
+##Methods
 ```objectivec
 -(void)registerView:(UIView*)view
 ```
@@ -67,7 +67,7 @@ JotNoPreferredStylus
 ```objectivec
 -(void)launchHelp
 ```
-##Properties:
+##Properties
 ```objectivec
 (readonly) NSString *SDKVersion
 ```
@@ -99,7 +99,7 @@ JotNoPreferredStylus
 
 #<a name="JotShortcut"/> Jot Shortcut
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-##Methods:
+##Methods
 ```objectivec
 -(id)initWithShortDescription:(NSString *)shortDescription key:(NSString *)key target:(id)target selector:(SEL)selector
 -(id)initWithShortDescription:(NSString *)shortDescription key:(NSString *)key target:(id)target selector:(SEL)selector repeatRate:(NSTimeInterval)repeatRate
@@ -110,7 +110,7 @@ JotNoPreferredStylus
 -(void)start
 -(void)stop
 ``
-##Properties:
+##Properties
 ```objectivec	
 (readwrite) NSString *shortDescription
 ```
@@ -174,7 +174,7 @@ JotNoPreferredStylus
 
 #<a name="PalmRejectionDelegate"/> Palm Rejection Delegate
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-##Delegate Methods:
+##Delegate Methods
 ```objectivec
 -(void)jotStylusTouchBegan:(NSSet *) touches
 ```
