@@ -40,7 +40,7 @@ JotPreferredStylusBT21
 JotPreferredStylusBT40
 JotNoPreferredStylus
 ```	
-###Methods:
+##Methods:
 ```objectivec
 -(void)registerView:(UIView*)view
 ```
@@ -67,7 +67,7 @@ JotNoPreferredStylus
 ```objectivec
 -(void)launchHelp
 ```
-###Properties:
+##Properties:
 ```objectivec
 (readonly) NSString *SDKVersion
 ```
