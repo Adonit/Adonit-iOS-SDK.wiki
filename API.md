@@ -1,4 +1,5 @@
-**_This Page is in progress and will be updated periodically over the next week. If you have any questions please submit an issue to the project._**
+**_This Page is in progress and will be updated periodically over the next week. 
+If you have any questions please submit an issue to the project with the label "Question"._**
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 #Table of Contents.
 - [Jot Stylus Manager](#wiki-JotStylusManager)
