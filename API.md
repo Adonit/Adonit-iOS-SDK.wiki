@@ -20,7 +20,7 @@ JOT_MAX_PRESSURE
 JotStylusManagerDidChangeConnectionStatus
 JotStylusManagerDidChangeBatteryLevel
 ```	
-##Enums:
+##Enums
 ###JotPalmRejectionOrientation
 ```objectivec		
 JotPalmRejectionLeftHanded
