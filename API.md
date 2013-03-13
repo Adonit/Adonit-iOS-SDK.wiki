@@ -9,13 +9,13 @@ If you have any questions please submit an issue to the project with the label "
 
 #<a name="JotStylusManager"/> Jot Stylus Manager
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-###Macro constants:
+###Macro constants
 ```objectivec
 JOT_MIN_PRESSURE
 JOT_MAX_PRESSURE
 ```
 	
-###Macro notification names:
+###Macro notification names
 ```objectivec
 JotStylusManagerDidChangeConnectionStatus
 JotStylusManagerDidChangeBatteryLevel
