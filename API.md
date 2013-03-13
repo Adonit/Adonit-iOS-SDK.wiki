@@ -48,15 +48,18 @@ JotNoPreferredStylus
 ```
 
 ##Methods
+
 ```objectivec
 -(void)registerView:(UIView*)view
 ```
+
 ```objectivec
 -(void)touchesBegan:(NSSet *)touches
 -(void)touchesMoved:(NSSet *)touches
 -(void)touchesEnded:(NSSet *)touches
 -(void)touchesCancelled:(NSSet *)touches
 ```
+
 ```objectivec	
 -(void)addShortcutOption:(JotShortcut *)shortcut
 -(void)addShortcutOptionButton1Default:(JotShortcut *)shortcut
@@ -131,7 +134,7 @@ JotNoPreferredStylus
 -(id)initWithShortDescription:(NSString *)shortDescription key:(NSString *)key target:(id)target selector:(SEL)selector repeatRate:(NSTimeInterval)repeatRate usableWithStylusDepressed:(BOOL)usableWhenStylusDepressed
 -(void)start
 -(void)stop
-``
+```
 
 ##Properties
 
