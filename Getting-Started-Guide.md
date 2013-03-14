@@ -13,6 +13,7 @@ _**- Team Adonit.**_
 - [Listening for Pressure Data](#wiki-Pressure)
 - [Configuring the shortcut buttons](#wiki-buttons)
 - [Adding the Jot Settings Panel](#wiki-settingsPannel)
+- [Persistence](#wiki-persistence)
 
 
 # <a name="importing"/> Importing the JotTouchSDK
@@ -254,9 +255,14 @@ addShortcutOptionButton2Default:
 
 These two methods will set the default button behaviors, and will call the target’s selector each time the button is pressed. The repeatRate determines how often the selector will be called if the user holds down the stylus button.
 
-If using the Jot Touch UI elements, you can also configure additional options that the user can choose for the button behavior. To add user configurable options for the buttons, simply call the method addShortcutOption:.
+You can also configure additional options that the user can choose for the button behavior. To add user configurable options for the buttons, simply call the method 
 
-If the user changes the active shortcut, either through the provided JotSettingsController or otherwise, you can always access the current short.cut through the button1Shortcut and button2Shortcut properties of the JotStylusManager. These properties are readwrite, so you can also set to any JotShortcut.
+```objectivec
+addShortcutOption:
+```
+
+If the user changes the active shortcut, either through the provided Jot Settings View Controller or otherwise, You can always access the current shortcut through the button1Shortcut and button2Shortcut properties of the JotStylusManager. These properties are readwrite, so you can also set to any JotShortcut.
+ 
 
 
 # <a name="settingsPanel"/>Jot Settings View Controller
@@ -297,3 +303,12 @@ popover = [[UIPopoverController alloc] initWithContentViewController:settings];
 ###Building your own Settings Panel
 
 If you prefer not to to use the Settings View Controller the [API](https://github.com/Adonit/JotTouchSDK/wiki/API) provides all necessary Methods to create your own settings panel. 
+
+# <a name="persistence"/> Persistence
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+The SDK automatically persist the following settings. 
+- The preferred stylus type
+- the preferred stylus name (BT 4.0 only) 
+- palm rejection on/off
+- palm rejection handedness (left/right)
+- shortcut button selection
