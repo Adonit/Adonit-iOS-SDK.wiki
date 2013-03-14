@@ -322,9 +322,9 @@ SettingsViewController* settings = [[JotSettingsViewController alloc] initWithOn
 The Jot Settings View Controller will adapt to fit any size view, however we recommend placing it in a pop over such as: 
 
 ```objectivec
-SettingsViewController* settings = [[JotSettingsViewController alloc] initWithOnOffSwitch: YES];
-if(popoverController){
-[popoverController dismissPopoverAnimated:NO];
+JotSettingsViewController* settings = [[JotSettingsViewController alloc] initWithOnOffSwitch: YES];
+if(popover){
+     [popover dismissPopoverAnimated:NO];
 }
 popover = [[UIPopoverController alloc] initWithContentViewController:settings];
 [popover presentPopoverFromRect:sender.frame inView:self.view permittedArrowDirections:UIPopoverArrowDirectionUp animated:YES];
