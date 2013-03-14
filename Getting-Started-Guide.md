@@ -107,19 +107,21 @@ That’s all that is needed for the JotTouchSDK to start sending stylus events t
 
 _**For the best experience, we recommend showing the connection status in your application's UI at all times.**_
 
+
 When the SDK is enabled it will be in one of four possible connection states.
 
 **Scanning:**
-This means that there are no styluses connected and that there is no Preferred Stylus set. In this state it is looking for any advertising Jots.
+- This means that there are no styluses connected and that there is no Preferred Stylus set. In this state it is looking for any advertising Jots.
 
 **Pairing:**
-This means that there are multiple Jots available to be used. In this state all of these Jots have been connected to, and the SDK is waiting for one of them to be drawn with so that it can Pair with that stylus and set it as the Preferred Stylus. 
+- This means that there are multiple Jots available to be used. In this state all of these Jots have been connected to, and the SDK is waiting for one of them to be drawn with so that it can Pair with that stylus and set it as the Preferred Stylus. 
 
 **Connected:**
-This means that there is a single Jot connected.
+- This means that there is a single Jot connected.
 
-**Disconnected:** 
-This means that there is a preferred stylus set, but that it is not connected to it. The SDK is scanning but will only connect to that stylus.
+**Disconnected:**
+- This means that there is a preferred stylus set, but that it is not connected to it. The SDK is scanning but will only connect to that stylus.
+
 
 Whenever the SDK switches between any of these states (including the Off state), a notification is sent out. You can listen for this by setting up an observer. 
 
