@@ -107,30 +107,58 @@ That’s all that is needed for the JotTouchSDK to start sending stylus events t
 
 _**For the best experience, we recommend showing the connection status in your application's UI at all times.**_
 
+When the SDK is enabled it will be in one of four possible connection states.
 
-Whenever a Jot Touch stylus connects or disconnects from the SDK, events are sent to the JotStylusManager’s connectionDelegate. To setup a connection delegate, simply set the property on the manager itself:
+**Scanning:**
+This means that there are no styluses connected and that there is no Preferred Stylus set. In this state it is looking for any advertising Jots.
 
-```objectivec
-[[JotStylusManager sharedInstance] setConnectionDelegate:myDelegate];
+**Pairing:**
+This means that there are multiple Jots available to be used. In this state all of these Jots have been connected to, and the SDK is waiting for one of them to be drawn with so that it can Pair with that stylus and set it as the Preferred Stylus. 
+
+**Connected:**
+This means that there is a single Jot connected.
+
+**Disconnected:** 
+This means that there is a preferred stylus set, but that it is not connected to it. The SDK is scanning but will only connect to that stylus.
+
+Whenever the SDK switches between any of these states (including the Off state), a notification is sent out. You can listen for this by setting up an observer. 
+
+```objectivec	
+[[NSNotificationCenter defaultCenter] addObserver: self
+                                             selector:@selector(connectionChange:)
+                                                 name: JotStylusManagerDidChangeConnectionStatus
+                                               object:nil];
 ```
+This will fire the defined selector (connectionChange: in this case) whenever there is a change.
 
-The delegate must conform to the StylusConnectionDelegate protocol:
-
+Then in your method you can access the connectionStatus property on the JotStylusManager and use it to notify the user of the current state. For example, here we are settings the title of a button based on the connection status.
+ 
 ```objectivec
-#pragma mark - StylusConnectionDelegate
-
--(void)jotStylusConnected: (id <StylusConnection>)conn{
-    // a Jot Touch stylus has connected to the SDK
-}
-
--(void)jotStylusDisconnected: (id <StylusConnection>)conn{
-    // a Jot Touch stylus has explicitly disconnected
-}
-
--(void)jotStylusBatteryUpdate:(uint)batteryLevel{
-    // the Jot battery level has been updated
-    // values are between 0 and 100. Anything 10 or less means
-    // the user should recharge the Jot
+(void)connectionChange:(NSNotification *) note
+{
+    NSString *text;
+    switch([[JotStylusManager sharedInstance] connectionStatus])
+    {
+        case JotConnectionStatusOff:
+            text = @"Off";
+            break;
+        case JotConnectionStatusScanning:
+            text = @"Scanning";
+            break;
+        case JotConnectionStatusPairing:
+            text = @"Pairing";
+            break;
+        case JotConnectionStatusConnected:
+            text = @"Connected";
+            break;
+        case JotConnectionStatusDisconnected:
+            text = @"Disconnected";
+            break;
+        default:
+            text = @"";
+            break;
+    }
+    [settingsButton setTitle: text forState:UIControlStateNormal];
 }
 ```
 
