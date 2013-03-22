@@ -66,9 +66,7 @@ The manager has 3 different types for preferred stylus. This state is stored in 
 
 In order for the manager to get access to the screen touch events you need to register a view with the manager. Once registered all screen touch events are piped into the manager, which then will call the appropriate methods on the palmRejectionDelegate.
 
-##Jot Stylus Manager API
-
-##Enums
+##<a name="JotStylusManagerEnums"/>Jot Stylus Manager Enums
 
 ###JotPalmRejectionOrientation
 ```objectivec		
@@ -76,43 +74,36 @@ JotPalmRejectionLeftHanded
 ```
 The palm rejection mode is for left handed users.
 
-
 ```objectivec
 JotPalmRejectionRightHanded
 ```
 The palm rejection mode is for right handed users.
 
-		
 ###JotConnectionStatus
 ```objectivec
 JotConnectionStatusOff
 ```
 The manager is disabled
 
-
 ```objectivec
 JotConnectionStatusScanning
 ```
 The manager is not connected to any stylus and there is no preferred stylus
-
 
 ```objectivec
 JotConnectionStatusPairing
 ```
 There are multiple styluses connected and the manager is waiting for the tips of one of the styluses to be depressed
 
-
 ```objectivec
 JotConnectionStatusConnected
 ```
 The manager is connected to a stylus
 
-
 ```objectivec
 JotConnectionStatusDisconnected
 ```
 The manager has no connected stylus, but has a preferred stylus set and it is looking only to connect with that particular stylus.
-
 
 
 ###JotPreferredStylusType
@@ -122,25 +113,49 @@ JotPreferredStylusBT40
 JotNoPreferredStylus
 ```
 
-###Macro constants
+##<a name="JotStylusManagerMacroConstants"/>Jot Stylus Manager Macro Constants
 
 ```objectivec
 JOT_MIN_PRESSURE
+```
+The minimum value that comes out for the stylus pressure, currently 0
+
+```objectivec
 JOT_MAX_PRESSURE
 ```
+The maximum value that comes out for the stylus pressure, currently 2047
 	
-###Macro notification names
+###Jot Stylus Manager Macro Notification Names
 
 ```objectivec
 JotStylusManagerDidChangeConnectionStatus
+```
+A notication name that is broadcast when the connection status changes
+
+```objectivec
 JotStylusManagerDidChangeBatteryLevel
 ```
+A notification name that is broadcast when the battery level changes
 
-##Methods
+
+
+##<a name="JotStylusManagerMethods"/>Jot Stylus Manager Methods
+
+```objectivec
++(JotStylusManager *)sharedInstance
+```
+Used to get the singleton instance of the manager.
+
+
+
 
 ```objectivec
 -(void)registerView:(UIView*)view
 ```
+Sets up the manager to receive incoming touch events from the view. These touch events can then be used to drive palm rejection.
+
+
+
 
 ```objectivec
 -(void)touchesBegan:(NSSet *)touches
@@ -148,66 +163,136 @@ JotStylusManagerDidChangeBatteryLevel
 -(void)touchesEnded:(NSSet *)touches
 -(void)touchesCancelled:(NSSet *)touches
 ```
+Internal Use only
+
+
+
 
 ```objectivec	
 -(void)addShortcutOption:(JotShortcut *)shortcut
+```
+Adds a shortcut to the shortcut array
+
+```objectivec
 -(void)addShortcutOptionButton1Default:(JotShortcut *)shortcut
+```
+Adds a shortcut to the shortcut array but also sets it as the default for button1
+
+```objectivec
 -(void)addShortcutOptionButton2Default:(JotShortcut *)shortcut
 ```
+Adds a shortcut to the shortcut array but also sets it as the default for button2
+
+
+
 
 ```objectivec		
 -(uint)getPressure
 ```
+This will return the pressure of the current connected stylus or will return the unconnectedPressure if there is no stylus connected.
+
+
+
 
 ```objectivec
 -(BOOL)isStylusConnected
 ```
+Tells you whether or not there is a connected stylus.
+
+
 
 ```objectivec
 -(void)forgetAndTurnOffStylus
 ```
+This will disconnect from the current stylus and go back into scanning mode, clearing out the preferred stylus.
+
+- If connected to a Jot Touch 4 this will turn off the stylus
+- If connected to a Jot Touch the manager will wait 5 seconds to connect to another Jot Touch
+
+
+
+
 
 ```objectivec
 -(void)launchHelp
 ```
+This will send the user to a help page in the iOS browser, the page will be dependant on the current state of the connection and preferred stylus type.
 
-##Properties
+##<a name="JotStylusManagerProperties"/>Jot Stylus Manager Properties
 
 ```objectivec
 (readonly) NSString *SDKVersion
 ```
+The current SDK version
+
+
 
 ```objectivec
-(readwrite) uint unconnectedPressure
-```
-
-```objectivec
-(readonly) NSArray *shortcuts
-```
-
-```objectivec
-(readwrite) JotShortcut *button1Shortcut
-(readwrite) JotShortcut *button2Shortcut
-```
-
-```objectivec
-(readwrite) id<JotPalmRejectionDelegate> palmRejectorDelegate
 (readwrite) BOOL enabled
-(readwrite) BOOL rejectMode
-(readwrite) JotPalmRejectionOrientation palmRejectionOrientation
 ```
-
-```objectivec
-(readonly) uint batteryLevel
-```
+Whether the manager is on or off 
 
 ```objectivec
 (readonly) JotConnectionStatus connectionStatus
 ```
+Current connection status
 
 ```objectivec
 (readonly) JotPreferredStylusType preferredStylusType
 ```
+Current preferred stylus type.
+
+
+
+```objectivec
+(readwrite) uint unconnectedPressure
+```
+When no stylus is connected, the pressure will be set to whatever value this is. Defaults to 0.
+
+
+
+
+```objectivec
+(readonly) NSArray *shortcuts
+```
+Array of the shortcuts registered with the manager
+
+```objectivec
+(readwrite) JotShortcut *button1Shortcut
+```
+The current shortcut set to fire when button 1 is pressed.
+
+```objectivec
+(readwrite) JotShortcut *button2Shortcut
+```
+The current shortcut set to fire when button 2 is pressed.
+
+
+
+
+```objectivec
+(readwrite) id<JotPalmRejectionDelegate> palmRejectorDelegate
+```
+Delegate for the palm rejection methods to be called on
+
+```objectivec
+(readwrite) BOOL rejectMode
+```
+Whether or not the manager will be in palm rejection mode when connected to a Jot Touch 4
+
+```objectivec
+(readwrite) JotPalmRejectionOrientation palmRejectionOrientation
+```
+Current palm rejection orientation, left or right handed.
+
+
+
+
+```objectivec
+(readonly) uint batteryLevel
+```
+Current battery level, returns the following: 10,20,40,60,80,100
+
 
 #<a name="JotShortcut"/> Jot Shortcut
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
