@@ -52,15 +52,15 @@ If we are in the connected state and still scanning, if another stylus connects 
 
 The manager has 3 different types for preferred stylus. This state is stored in the preferredStylusType property. The types are represented by the JotPreferredStylusType enums
 
-JotPreferredStylusBT21
+####JotPreferredStylusBT21
 
 - The preferred stylus is a Jot Touch
 
-JotPreferredStylusBT40
+####JotPreferredStylusBT40
 
 - The preferred stylus is a Jot Touch 4
 
-JotNoPreferredStylus
+####JotNoPreferredStylus
 
 - There is no preferred stylus
 
@@ -76,10 +76,12 @@ JotPalmRejectionLeftHanded
 ```
 The palm rejection mode is for left handed users.
 
+
 ```objectivec
 JotPalmRejectionRightHanded
 ```
 The palm rejection mode is for right handed users.
+
 		
 ###JotConnectionStatus
 ```objectivec
@@ -87,25 +89,30 @@ JotConnectionStatusOff
 ```
 The manager is disabled
 
+
 ```objectivec
 JotConnectionStatusScanning
 ```
 The manager is not connected to any stylus and there is no preferred stylus
+
 
 ```objectivec
 JotConnectionStatusPairing
 ```
 There are multiple styluses connected and the manager is waiting for the tips of one of the styluses to be depressed
 
+
 ```objectivec
 JotConnectionStatusConnected
 ```
 The manager is connected to a stylus
 
+
 ```objectivec
 JotConnectionStatusDisconnected
 ```
 The manager has no connected stylus, but has a preferred stylus set and it is looking only to connect with that particular stylus.
+
 
 
 ###JotPreferredStylusType
