@@ -170,14 +170,3 @@ JotStylusManagerDidChangeBatteryLevel
 /* This will send the user to a help page in the iOS browser, the page will be 
    dependent on the current state of the connection and preferred stylus type. */
 ```
-
-
-
-```objective-c
-- (void)touchesMoved:(NSSet *)touches
-//comentasdkfj and other things to say 
-```
-```objective-c
-- (void)touchesMoved:(NSSet *)touches
-//comentasdkfj and other things to say 
-```
