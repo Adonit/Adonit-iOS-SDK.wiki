@@ -4,7 +4,7 @@ The JotStylusManager is a singleton class that is the main interface through whi
 - The Jot Touch (which is the BT2.1 version), has to connect through the Bluetooth headset audio channel. This version does not support palm rejection.
 - The Jot Touch 4 (which is the BT4 version), connects directly to the running application. This version will support palm rejection and also exposes battery level information.
 
-Additionally, the manager will persist certain settings for your application automatically. It will also share some settings between different apps that integrate the SDK. 
+Additionally, the manager persists certain settings for your application automatically and will share some settings between different apps that integrate the SDK. 
 
 Persisted for your app
 
