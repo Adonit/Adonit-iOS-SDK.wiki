@@ -68,20 +68,20 @@ Now you’re ready to start using the JotTouchSDK!
 ###Including the JotTouchSDK
 To use the JotTouchSDK from any of your project’s source files, simply include the JotStylusManager from the SDK’s folder:
 
-```objectivec
+```objective-c
 #import <JotTouchSDK/JotStylusManager.h>
 ```
 
 ###Enable the JotTouchSDK
 Before you can connect to a Jot Touch stylus, you’ll need to explicitly enable the SDK from within your application. By default, the JotTouchSDK is disabled. This call will enable the SDK to listen for stylus connections over Bluetooth.
 
-```objectivec
+```objective-c
 [[JotStylusManager sharedInstance] setEnabled:YES];
 ```
 
 To re-disable the SDK after enabling, simply:
 
-```objectivec
+```objective-c
 [[JotStylusManager sharedInstance] setEnabled:NO];
 ```
 
@@ -95,7 +95,7 @@ When the JotSDK is disabled, it will never send any calls to the delegates you s
 ###Register Your Drawing UIView
 In order for the JotTouchSDK to determine which of the touch events belong to a finger or stylus, it needs to intercept the UITouch events on your UIView. To register your view so that the JotTouchSDK can listen to these events, call the registerView: method on the JotStylusManager, as below:
 
-```objectivec
+```objective-c
 [[JotStylusManager sharedInstance] registerView:yourDrawingView]
 ```
 
@@ -125,7 +125,7 @@ When the SDK is enabled it will be in one of four possible connection states.
 
 Whenever the SDK switches between any of these states (including the Off state), a notification is sent out. You can listen for this by setting up an observer. 
 
-```objectivec	
+```objective-c	
 [[NSNotificationCenter defaultCenter] addObserver: self
                                              selector:@selector(connectionChange:)
                                                  name: JotStylusManagerDidChangeConnectionStatus
@@ -135,7 +135,7 @@ This will fire the defined selector (connectionChange: in this case) whenever th
 
 Then in your method you can access the connectionStatus property on the JotStylusManager and use it to notify the user of the current state. For example, here we are settings the title of a button based on the connection status.
  
-```objectivec
+```objective-c
 (void)connectionChange:(NSNotification *) note
 {
     NSString *text;
@@ -171,7 +171,7 @@ Then in your method you can access the connectionStatus property on the JotStylu
 
 The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot Touch stylus is connected. To enable palm rejection:
 
-```objectivec
+```objective-c
 [[JotStylusManager sharedInstance] setRejectMode:YES];
 ```
 
@@ -189,7 +189,7 @@ The JotTouchSDK categorizes each UITouch on a registered view as either a palm, 
 
 Many applications may add additional gestures to their drawing UIView, such as a pinch-to-zoom gesture. If the user rests their palm on the screen, these gestures might be triggered accidentally. The JotTouchSDK also notifies the palmRejectorDelegate when any additional gestures should be disabled. This is based on both when the palm is detected as well as when the user is actively drawing with the Jot stylus.
 
-```objectivec
+```objective-c
 #pragma mark - PalmRejectionDelegate
 
 -(void)jotStylusTouchBegan:(NSSet*)jotTouches{
@@ -227,7 +227,7 @@ For each of the palm rejection delegate methods in the section above, an NSSet o
 
 The example code below shows how to fetch the pressure data from a JotTouch object, as well as how to find the location of the stylus in a UIView.
 
-```objectivec
+```objective-c
 -(void)jotStylusTouchMoved:(NSSet*)jotTouches{
     JotTouch* anyJotTouch = [jotTouches anyObject];
 
@@ -256,7 +256,7 @@ However, if you want to know the pressure value of the stylus _right now_, regar
 ###Setting a Default Pressure
 When the SDK reports a stylus event, it will include the stylus tip pressure value between 0 and 2047. However, when a stylus is not connected to the SDK, you can decide what pressure value that the SDK should report.
 
-```objectivec
+```objective-c
 [[JotStylusManager sharedInstance] setUnconnectedPressure:1024];
 ```
 
@@ -269,7 +269,7 @@ This is particularly useful if you are using the pressure value to help determin
 
 To set up an action for the buttons, add the following code when your application initializes, usually in your root view controller:
 
-```objectivec
+```objective-c
     [[JotStylusManager sharedInstance] addShortcutOptionButton1Default: [[JotShortcut alloc]
                                     initWithShortDescription:@"Undo"
                                     key:@"undo"
@@ -287,7 +287,7 @@ These two methods will set the default button behaviors, and will call the targe
 
 You can also configure additional options that the user can choose for the button behavior. To add user configurable options for the buttons, simply call the method 
 
-```objectivec
+```objective-c
 addShortcutOption:
 ```
 
@@ -312,16 +312,16 @@ Included in the JotTouchSDK is a setting panel that you may use in your applicat
 ###Creating a Jot Settings View Controller
 
 To creating an instance of the Jot Settings View Controller.
-```objectivec
+```objective-c
 JotSettingsViewController* settings = [[JotSettingsViewController alloc] initWithOnOffSwitch: YES];
 ```
 Optionally, to create an instance of the Jot Settings View Controller without the SDK on/off switch.
-```objectivec
+```objective-c
 JotSettingsViewController* settings = [[JotSettingsViewController alloc] initWithOnOffSwitch: NO];
 ```
 The Jot Settings View Controller will adapt to fit any size view, however we recommend placing it in a pop over such as: 
 
-```objectivec
+```objective-c
 JotSettingsViewController* settings = [[JotSettingsViewController alloc] initWithOnOffSwitch: YES];
 if(popover){
      [popover dismissPopoverAnimated:NO];
