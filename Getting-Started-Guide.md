@@ -117,9 +117,9 @@ Whenever the SDK switches between any of these states (including the Off state),
 
 ```objective-c	
 [[NSNotificationCenter defaultCenter] addObserver: self
-                                             selector:@selector(connectionChange:)
-                                                 name: JotStylusManagerDidChangeConnectionStatus
-                                               object:nil];
+                                         selector:@selector(connectionChange:)
+                                             name: JotStylusManagerDidChangeConnectionStatus
+                                           object:nil];
 ```
 This will fire the defined selector (connectionChange: in this case) whenever there is a change.
 
