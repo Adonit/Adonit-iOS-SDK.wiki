@@ -219,18 +219,18 @@ JotStylusManagerDidChangeBatteryLevel
 
 ```objective-c
 (readonly) JotConnectionStatus connectionStatus
-Current connection status
+// Current connection status
 ```
 
 ```objective-c
 (readonly) JotPreferredStylusType preferredStylusType
-Current preferred stylus type.
+// Current preferred stylus type.
 ```
 
 
 ```objective-c
 (readwrite) uint unconnectedPressure
-When no stylus is connected, the pressure will be set to whatever value this is. Defaults to 0.
+// When no stylus is connected, the pressure will be set to whatever value this is. Defaults to 0.
 ```
 
 
@@ -241,35 +241,35 @@ When no stylus is connected, the pressure will be set to whatever value this is.
 
 ```objective-c
 (readwrite) JotShortcut *button1Shortcut
-The current shortcut set to fire when button 1 is pressed.
+// The current shortcut set to fire when button 1 is pressed.
 ```
 
 ```objective-c
 (readwrite) JotShortcut *button2Shortcut
-The current shortcut set to fire when button 2 is pressed.
+// The current shortcut set to fire when button 2 is pressed.
 ```
 
 
 
 ```objective-c
 (readwrite) id<JotPalmRejectionDelegate> palmRejectorDelegate
-Delegate for the palm rejection methods to be called on
+// Delegate for the palm rejection methods to be called on
 ```
 
 ```objective-c
 (readwrite) BOOL rejectMode
-Whether or not the manager will be in palm rejection mode when connected to a Jot Touch 4
+// Whether or not the manager will be in palm rejection mode when connected to a Jot Touch 4
 ```
 
 ```objective-c
 (readwrite) JotPalmRejectionOrientation palmRejectionOrientation
-Current palm rejection orientation, left or right handed.
+// Current palm rejection orientation, left or right handed.
 ```
 
 
 ```objective-c
 (readonly) uint batteryLevel
-Current battery level, returns the following: 10,20,40,60,80,100
+// Current battery level, returns the following: 10,20,40,60,80,100
 ```
 
 #<a name="JotShortcut"></a> Jot Shortcut
@@ -348,12 +348,12 @@ To prevent accidental firings the shortcut buttons by default won't fire while t
 
 ```objective-c
 -(void)start
-//For internal use only
+// For internal use only
 ```
 
 ```objective-c
 -(void)stop
-//For internal use only
+// For internal use only
 ```
 
 ##<a name="JotShortcutProperties"/> </a>Properties - _JotShortcut_
@@ -431,7 +431,7 @@ When you set the palmRejectorDelegate on the manager, the manager will execute m
 
 ```objective-c
 -(void)jotSuggestsToEnableGestures
-//Suggestion to enable any gestures on the View
+// Suggestion to enable any gestures on the View
 ```
 
 #<a name="JotTouch"> </a> Jot Touch
@@ -502,4 +502,3 @@ The methods on the palmRejectorDelegate are each called with a set of JotTouch o
 (readwrite) BOOL fromQuickPickup
 // Internal use only. For Debugging purposes
 ```
-
