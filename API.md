@@ -37,11 +37,11 @@ The JotStylusManager is a singleton class that is the main interface through whi
 - The Jot Touch (which is the BT2.1 version), has to connect through the Bluetooth headset audio channel. This version does not support palm rejection.
 - The Jot Touch 4 (which is the BT4 version), connects directly to the running application. This version will support palm rejection and also exposes battery level information.
 
-Additionally, the JotStylusManager handels all screen evnents for the palmRejectionDelegate. 
+Additionally, the JotStylusManager handels all screen events for the palmRejectionDelegate. 
 
 
 ###Persistance
-The Jot Stylus mManager persists certain settings for your application automatically and will share some settings between different apps that integrate the SDK. 
+The Jot Stylus Manager persists certain settings for your application automatically and will share some settings between different apps that integrate the SDK. 
 
 Persisted for your app:
 - Palm Rejection Enabled
@@ -54,7 +54,7 @@ Shared between all apps implementing the SDK
 - Preferred Stylus Name (if Jot Touch 4)
 
 ###Connection Management
-The Jot Connection Manager has 5 different connection states that it can be in. This state is stored in the connectionStatus property. When the state changes a notification is dispatched. A macro is defined in the JotStylusManager that you can use to listen for this notification.The status types are represented by the [JotConnectionStatus Enum](#wiki-JotConnectionStatus)
+The Jot Connection Manager has 5 different connection states that it can be in. This state is stored in the connectionStatus property. When the state changes a notification is dispatched. A macro is defined in the JotStylusManager that you can use to listen for this notification. The status types are represented by the [JotConnectionStatus Enum](#wiki-JotConnectionStatus)
 
 ###Preferred Stylus
 The manager has 3 different types for preferred stylus. This state is stored in the preferredStylusType property. The types are represented by the [JotPreferredStylusType Enum](#wiki-JotPreferredStylusType).
@@ -285,7 +285,7 @@ When shortcuts are created and they are added to the array of shortcut options i
 - The key needs to be unique and is used to persist the shortcuts the user selected between sessions
 - The target and selector are used to point to the method that will be fired when the shortcut button is pressed
 
-By default the shortcut method is fired when the user presses the button. Optionally you can setup the shortcut to be fired repeatedly while the button is depresse by setting the repeate rate property. 
+By default the shortcut method is fired when the user presses the button. Optionally you can setup the shortcut to be fired repeatedly while the button is depressed by setting the repeate rate property. 
 
 ```objective-c
 [[JotStylusManager sharedInstance] addShortcutOptionButton1Default: [[JotShortcut alloc]
@@ -311,31 +311,31 @@ To prevent accidental firings the shortcut buttons by default won't fire while t
 
 ```objective-c
 -(id)initWithShortDescription:(NSString *)shortDescription 
-			  key:(NSString *)
-	           key target:(id)target 
+			  key:(NSString *)key
+	               target:(id)target 
     	             selector:(SEL)selector
 ```
 
 ```objective-c
 -(id)initWithShortDescription:(NSString *)shortDescription 
-		          key:(NSString *)
-		   key target:(id)target 
+		          key:(NSString *)key
+		       target:(id)target 
     		     selector:(SEL)selector 
 		   repeatRate:(NSTimeInterval)repeatRate
 ```
 
 ```objective-c
 -(id)initWithShortDescription:(NSString *)shortDescription 
- 			  key:(NSString *)
-		   key target:(id)target 
+ 			  key:(NSString *)key
+		       target:(id)target 
 		     selector:(SEL)selector 
     usableWithStylusDepressed:(BOOL)usableWhenStylusDepressed
 ```
 
 ```objective-c
 -(id)initWithShortDescription:(NSString *)shortDescription 
-			  key:(NSString *)
-		   key target:(id)target 
+			  key:(NSString *)key
+		       target:(id)target 
 		     selector:(SEL)selector 
 		   repeatRate:(NSTimeInterval)repeatRate 
     usableWithStylusDepressed:(BOOL)usableWhenStylusDepressed
@@ -343,12 +343,14 @@ To prevent accidental firings the shortcut buttons by default won't fire while t
 
 ```objective-c
 -(void)start
-// For internal use only
+// When a shortcut is setup as a button shortcut, this method is fired when the user presses the button.
+// If you choose to extend JotShortcut, overriding this method will let you intercept the button press.
 ```
 
 ```objective-c
 -(void)stop
-// For internal use only
+// When a shortcut is setup as a button shortcut, this method is fired when the user releases the button.
+// If you choose to extend JotShortcut, overriding this method will let you intercept the button release.
 ```
 
 
