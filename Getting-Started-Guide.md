@@ -274,8 +274,9 @@ To set up an action for the buttons, add the following code when your applicatio
     [[JotStylusManager sharedInstance] addShortcutOptionButton1Default: [[JotShortcut alloc]
                                     initWithShortDescription:@"Undo"
                                     key:@"undo"
-                                    target:self selector:@selector(undo)
-                                    repeatRate:100]];
+                                    target:self 
+                                  selector:@selector(undo)
+                                repeatRate:100]];
 ```
 
 There is a parallel method for the 2nd button beginning with 
