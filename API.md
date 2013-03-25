@@ -83,11 +83,11 @@ JotConnectionStatusOff
 ``` objective-c
 JotConnectionStatusScanning
 /* There is no preferred stylus and the manager is scanning for any stylus in range.
-   Note: In this state only, Jot Touch 4's must be within three feet of the iPad to connect/*
+   Note: In this state only, Jot Touch 4's must be within three feet of the iPad to connect */
 ```
 ``` objective-c
 JotConnectionStatusPairing
-/* There are multiple styluses connected and the manager is waiting to identify the proper 
+/*There are multiple styluses connected and the manager is waiting to identify the proper 
    stylus to use. The manager waits until one of the stylus tips is depressed (the user draws) 
    at which point that stylus becomes preferred and the manager moves to the connected state */
 ```
@@ -95,6 +95,7 @@ JotConnectionStatusPairing
 JotConnectionStatusConnected
 // The manager is connected to a stylus
 ```
+
 ``` objective-c
 JotConnectionStatusDisconnected
 /* The manager has no connected stylus, but has a preferred stylus set and it is looking 
@@ -126,7 +127,6 @@ JotPalmRejectionRightHanded
 // The palm rejection mode is for right handed users.
 ```
 
-
 ##<a name="JotPalmRejectionMacroConstants"> </a>Macro Constants - _JotStylusManager_
 
 ```objective-c
@@ -150,6 +150,7 @@ JotStylusManagerDidChangeBatteryLevel
 // A notification name that is broadcast when the battery level changes
 ```
 ##<a name="JotPalmRejectionMethods"></a> Methods - _JotStylusManager_
+
 
 ```objective-c
 +(JotStylusManager *)sharedInstance
@@ -175,6 +176,7 @@ JotStylusManagerDidChangeBatteryLevel
 -(void)addShortcutOptionButton1Default:(JotShortcut *)shortcut
 // Adds a shortcut to the shortcut array but also sets it as the default for button1
 ```
+
 ```objective-c
 -(void)addShortcutOptionButton2Default:(JotShortcut *)shortcut
 // Adds a shortcut to the shortcut array but also sets it as the default for button2
@@ -196,7 +198,6 @@ JotStylusManagerDidChangeBatteryLevel
    - If connected to a Jot Touch 4 this will turn off the stylus
    - If connected to a Jot Touch the manager will wait 5 seconds to connect to another Jot Touch */
 ```
-
 ```objective-c
 -(void)launchHelp
 /* This will send the user to a help page in the iOS browser, the page will be 
@@ -248,9 +249,6 @@ JotStylusManagerDidChangeBatteryLevel
 (readwrite) JotShortcut *button2Shortcut
 // The current shortcut set to fire when button 2 is pressed.
 ```
-
-
-
 ```objective-c
 (readwrite) id<JotPalmRejectionDelegate> palmRejectorDelegate
 // Delegate for the palm rejection methods to be called on
@@ -271,7 +269,6 @@ JotStylusManagerDidChangeBatteryLevel
 (readonly) uint batteryLevel
 // Current battery level, returns the following: 10,20,40,60,80,100
 ```
-
 #<a name="JotShortcut"></a> Jot Shortcut
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 When shortcuts are created and they are added to the array of shortcut options in the manager. Each shortcut is setup with a description, key, target and selector.
@@ -309,8 +306,6 @@ To prevent accidental firings the shortcut buttons by default won't fire while t
 					                  selector:@selector(undo)
                                         usableWithStylusDepressed:YES]];
 ```
-
-
 
 ##<a name="JotShortcutMethods"/> </a>Methods - _JotShortcut_
 
@@ -356,13 +351,29 @@ To prevent accidental firings the shortcut buttons by default won't fire while t
 // For internal use only
 ```
 
+
+
+```objective-c
+(readwrite) SEL selector
+// Selector that is called on the target
+```
+
+```objective-c
+(readwrite) id target
+// Target that the selector is called on
+```
+
+```objective-c
+(readwrite) BOOL repeat
+// Whether or not the shortcut will be repeatedly called while depressed
+```
+
 ##<a name="JotShortcutProperties"/> </a>Properties - _JotShortcut_
 
-```objective-c	
+```objective-c
 (readwrite) NSString *shortDescription
 // Description for the shortcut that the user will see in the shortcut button UI
 ```
-
 ```objective-c
 (readwrite) NSString *key
 // Unique key that is used for persisting the selected shortcuts between sessions
@@ -387,7 +398,6 @@ To prevent accidental firings the shortcut buttons by default won't fire while t
 (readwrite) NSTimeInterval repeatRate
 // The interval between repeated calls
 ```
-
 ```objective-c
 (readwrite) BOOL usableWhenStylusDepressed
 // Whether or not the shortcut can be fired while the stylus tip is depressed
@@ -461,7 +471,6 @@ The methods on the palmRejectorDelegate are each called with a set of JotTouch o
 -(id)initWithTouch:(UITouch *)touch
 // Internal Use only
 ```
-
 ``` objective-c
 -(void)syncToTouchWithPressure:(uint)pressure
 // Internal use only
@@ -492,7 +501,6 @@ The methods on the palmRejectorDelegate are each called with a set of JotTouch o
 (readwrite) NSTimeInterval timestamp
 // The moment the touch event happened 
 ```
-
 ```objective-c
 (readwrite) BOOL fromQueue
 // Internal use only. For Debugging purposes
