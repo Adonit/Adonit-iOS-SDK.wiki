@@ -70,11 +70,11 @@ To register your view so that the JotTouchSDK can listen to these events, call t
 ```
 
 
-##<a name=""JotStylusManagerEnums""></a> Enums - _JotStylusManager_
+##<a name="JotStylusManagerEnums"></a> Enums - _JotStylusManager_
 
 
 
-###<a name=""JotConnectionStatus""> </a>JotConnectionStatus
+###<a name="JotConnectionStatus"> </a>JotConnectionStatus
 
 ``` objective-c
 JotConnectionStatusOff
@@ -100,7 +100,7 @@ JotConnectionStatusDisconnected
 /* The manager has no connected stylus, but has a preferred stylus set and it is looking 
    only to connect with that particular stylus. */
 ```
-###<a name=""JotPreferredStylusType""> </a> JotPreferredStylusType
+###<a name="JotPreferredStylusType"> </a> JotPreferredStylusType
 ```objective-c
 JotPreferredStylusBT21
 // The preferred stylus is a Jot Touch
@@ -116,7 +116,7 @@ JotNoPreferredStylus
 // There is no preferred stylus
 ```
 
-###<a name=""JotPalmRejectionOrientation""> </a> JotPalmRejectionOrientation
+###<a name="JotPalmRejectionOrientation"> </a> JotPalmRejectionOrientation
 ```objective-c
 JotPalmRejectionLeftHanded
 // The palm rejection mode is for left handed users.
@@ -127,7 +127,7 @@ JotPalmRejectionRightHanded
 ```
 
 
-##<a name=""JotPalmRejectionMacroConstants""> </a>Macro Constants - _JotStylusManager_
+##<a name="JotPalmRejectionMacroConstants"> </a>Macro Constants - _JotStylusManager_
 
 ```objective-c
 JOT_MIN_PRESSURE
@@ -138,7 +138,7 @@ JOT_MAX_PRESSURE
 // The maximum value that comes out for the stylus pressure, currently 2047
 ```
 
-##<a name=""JotPalmRejectionMacroNotificationNames""></a> Macro Notification Names - _JotStylusManager_
+##<a name="JotPalmRejectionMacroNotificationNames"></a> Macro Notification Names - _JotStylusManager_
 
 
 ```objective-c
@@ -149,7 +149,7 @@ JotStylusManagerDidChangeConnectionStatus
 JotStylusManagerDidChangeBatteryLevel
 // A notification name that is broadcast when the battery level changes
 ```
-##<a name=""JotPalmRejectionMethods""></a> Methods - _JotStylusManager_
+##<a name="JotPalmRejectionMethods"></a> Methods - _JotStylusManager_
 
 ```objective-c
 +(JotStylusManager *)sharedInstance
