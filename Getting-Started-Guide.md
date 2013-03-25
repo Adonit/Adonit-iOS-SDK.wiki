@@ -92,16 +92,6 @@ When the JotSDK is disabled, it will never send any calls to the delegates you s
 - Expose controls to enable / disable the Jot Touch SDK from the UI. This is required because disabling the Jot Touch SDK clears the preferred stylus.
 - Add an instance of the [Jot Settings View Controller](#wiki-settingsPannel) to your application to manage this for you.
 
-###Register Your Drawing UIView
-In order for the JotTouchSDK to determine which of the touch events belong to a finger or stylus, it needs to intercept the UITouch events on your UIView. To register your view so that the JotTouchSDK can listen to these events, call the registerView: method on the JotStylusManager, as below:
-
-```objective-c
-[[JotStylusManager sharedInstance] registerView:yourDrawingView]
-```
-
-That’s all that is needed for the JotTouchSDK to start sending stylus events to your delegates.
-
-
 # <a name="connectionEvents"/>Listen for Stylus Connection Events
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 
@@ -167,7 +157,17 @@ Then in your method you can access the connectionStatus property on the JotStylu
 
 # <a name="palmRejection"/>Enabling and Using Palm Rejection
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-###<a name="enablePalm"/> Enabling Palm Rejection
+
+### Register Your Drawing UIView
+In order for the JotTouchSDK to determine which of the touch events belong to a finger or stylus, it needs to intercept the UITouch events on your UIView. To register your view so that the JotTouchSDK can listen to these events, call the registerView: method on the JotStylusManager, as below:
+
+```objective-c
+[[JotStylusManager sharedInstance] registerView:yourDrawingView]
+```
+
+That’s all that is needed for the JotTouchSDK to start sending stylus events to your delegates.
+
+### Enabling Palm Rejection
 
 The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot Touch stylus is connected. To enable palm rejection:
 
