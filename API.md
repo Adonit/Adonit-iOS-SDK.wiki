@@ -1,8 +1,9 @@
 **_This Page is in progress and will be updated periodically over the next month. 
 If you have any questions please submit an issue to the project with the label "Question"._**
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-NOTE: iOs 6.0 is the target for the Jot Touch SDK. 
 
+**NOTE: iOS 6.0 is the target for the Jot Touch SDK.**
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 #Table of Contents
 _Jot Stylus Manager:_
 
