@@ -2,6 +2,9 @@
 
 _**- Team Adonit.**_ 
 
+
+**Please Note: iOS 6.0 is the target for the Jot Touch SDK.**
+
 - - - 
 
 ### Table of Contents
