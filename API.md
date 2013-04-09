@@ -72,6 +72,11 @@ To register your view so that the JotTouchSDK can listen to these events, call t
 [[JotStylusManager sharedInstance] registerView:yourDrawingView]
 ```
 
+You can always undo this with a similar call to unregisterView:
+```objective-c
+[[JotStylusManager sharedInstance] unregisterView:yourDrawingView]
+```
+
 
 ##<a name="JotStylusManagerEnums"></a> Enums - _JotStylusManager_
 
@@ -163,6 +168,8 @@ JotStylusManagerDidChangeBatteryLevel
 -(void)registerView:(UIView*)view
 /* Sets up the manager to receive incoming touch events from the view. These touch 
    events can then be used to drive palm rejection.*/
+-(void)unregisterView:(UIView*)view
+/* The manager will no ignore all touch events that are sent to this view.*/
 ```
 ```objective-c
 -(void)touchesBegan:(NSSet *)touches
