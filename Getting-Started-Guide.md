@@ -171,6 +171,12 @@ In order for the JotTouchSDK to determine which of the touch events belong to a 
 
 That’s all that is needed for the JotTouchSDK to start sending stylus events to your delegates.
 
+To unregister a view, perhaps when deallocating your view, or changing the active drawing view, you can call the related method:
+```objective-c
+[[JotStylusManager sharedInstance] unregisterView:yourDrawingView]
+```
+
+
 ### Enabling Palm Rejection
 
 To enable palm rejection:
