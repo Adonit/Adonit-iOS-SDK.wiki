@@ -157,7 +157,7 @@ JotStylusManagerDidChangeConnectionStatus
 JotStylusManagerDidChangeBatteryLevel
 // A notification name that is broadcast when the battery level changes
 ```
-##<a name="JotPalmRejectionMethods"></a> Methods - _JotStylusManager_
+##<a name="JotStylusManagerMethods"></a> Methods - _JotStylusManager_
 
 
 ```objective-c
