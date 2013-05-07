@@ -424,7 +424,7 @@ When you set the palmRejectorDelegate on the manager, the manager will execute m
 - Instead of a set of UITouch objects being sent to the methods, a set of [JotTouch](#wiki-JotTouch) objects are sent.
 - If your application uses its own gestures (for example a pinch to zoom), the user putting their palm on the screen to draw can cause problems. We suggest that you disable any gestures when jotSuggestsToDisableGestures is called, and to re enable them when jotSuggestsToEnableGestures is called.
 
-##<a name="PalmRejectionDelegateMethods"/> </a>Delegate Methods -_PalmRejection_
+##<a name="PalmRejectionDelegateMethods"/> </a>Delegate Methods - _PalmRejection_
 
 ```objective-c
 -(void)jotStylusTouchBegan:(NSSet *) touches
