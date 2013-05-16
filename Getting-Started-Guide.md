@@ -15,7 +15,7 @@ _**- Team Adonit.**_
 - [Enabling Palm Rejection](#wiki-palmRejection)
 - [Listening for Pressure Data](#wiki-Pressure)
 - [Configuring the shortcut buttons](#wiki-buttons)
-- [Adding the Jot Settings Panel](#wiki-settingsPannel)
+- [Adding the Jot Settings Panel](#wiki-settingsPanel)
 - [Persistence](#wiki-persistence)
 
 
