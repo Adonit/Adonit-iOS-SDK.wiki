@@ -12,8 +12,9 @@ _**- Team Adonit.**_
 - [Importing the JotTouchSDK](#wiki-importing)
 - [Compiling the project with the JotTouchSDK](#wiki-compiling)
 - [Listening for Stylus Connection Events](#wiki-connectionEvents)
-- [Enabling Palm Rejection](#wiki-palmRejection)
+- [Configuring Drawing & Palm Rejection Events](#wiki-registeringView)
 - [Listening for Pressure Data](#wiki-Pressure)
+- [Enabling Palm Rejection](#wiki-palmRejection)
 - [Configuring the shortcut buttons](#wiki-buttons)
 - [Adding the Jot Settings Panel](#wiki-settingsPanel)
 - [Persistence](#wiki-persistence)
@@ -98,8 +99,9 @@ When the JotSDK is disabled, it will never send any calls to the delegates you s
 # <a name="connectionEvents"/>Listen for Stylus Connection Events
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 
-_**For the best experience, we recommend showing the connection status in your application's UI at all times.**_
+_**For the best user experience, we recommend showing the connection status in your application's UI at all times.**_
 
+With this new Bluetooth 4.0 based SDK, there is no longer a need for a user to pair the device through iOS Settings. The stylus connectivity and pairing process is now conveniently handled within the SDK transparent to your app and end user.
 
 When the SDK is enabled it will be in one of four possible connection states.
 
@@ -157,13 +159,11 @@ Then in your method you can access the connectionStatus property on the JotStylu
 }
 ```
 
-
-# <a name="palmRejection"/>Enabling and Using Palm Rejection
+# <a name="registeringView"/>Configuring Drawing & Palm Rejection Events
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot Touch 4 stylus is connected.
+The palmRejectorDelegate property on the JotStylusManager handles all stylus drawing notifications. In order for the JotTouchSDK to determine which of the touch events belong to a finger or stylus, the palmRejectorDelegate needs to intercept _all_ of the UITouch events on your UIView. Even if your app will not be using our palm rejection, all events should still be passed through in order to allow proper interactions. 
 
-### Register Your Drawing UIView
-In order for the JotTouchSDK to determine which of the touch events belong to a finger or stylus, it needs to intercept the UITouch events on your UIView. To register your view so that the JotTouchSDK can listen to these events, call the registerView: method on the JotStylusManager, as below:
+To register your view so that the JotTouchSDK and the palmRejectorDelegate can listen to these events, call the registerView: method on the JotStylusManager, as below:
 
 ```objective-c
 [[JotStylusManager sharedInstance] registerView:yourDrawingView]
@@ -176,24 +176,9 @@ To unregister a view, perhaps when deallocating your view, or changing the activ
 [[JotStylusManager sharedInstance] unregisterView:yourDrawingView]
 ```
 
-
-### Enabling Palm Rejection
-
-To enable palm rejection:
-
-```objective-c
-[[JotStylusManager sharedInstance] setRejectMode:YES];
-```
-
-When palm rejection is enabled, only events that are known to be Jot Touch stylus events will be reported by the SDK and sent to the palmRejectorDelegate of the JotStylusManager. When palm rejection is disabled, all touch events will be reported as stylus events, and will all share the same pressure value of the connected Jot Touch.
-
-_**Note:**_
-_**Palm rejection relies on the orientation of the status bar with in your application, if your application does not support multiple orientations, palm rejection may not behave as expected.**_ 
-
-
 ###<a name="drawingEvents"/> Listen for Drawing Events
 
-The palmRejectorDelegate property on the JotStylusManager handles all stylus drawing notifications.
+*NOTE:* The palmRejectorDelegate property on the JotStylusManager handles _all_ stylus drawing notifications.
 
 The JotTouchSDK categorizes each UITouch on a registered view as either a palm, finger, or stylus. If palm rejection is turned on, then only touch events that match a Jot Touch stylus will be forwarded to the delegate. If palm rejection is turned off in the SDK, then every event is considered a stylus event and will be forwarded to the palmRejectorDelegate.
 
@@ -271,6 +256,23 @@ When the SDK reports a stylus event, it will include the stylus tip pressure val
 ```
 
 This is particularly useful if you are using the pressure value to help determine the width of a pen stroke, for instance. You can set this unconnected pressure value to a reasonable default value for your algorithm. In this way, you can blindly use the pressure data reported by the SDK regardless of a Jot Touch stylus being connected, and be confident that the value will be appropriate for your width algorithm.
+
+# <a name="palmRejection"/>Enabling Palm Rejection
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+
+The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot Touch 4 stylus is connected.
+
+To enable palm rejection:
+
+```objective-c
+[[JotStylusManager sharedInstance] setRejectMode:YES];
+```
+
+When palm rejection is enabled, only events that are known to be Jot Touch stylus events will be reported by the SDK and sent to the palmRejectorDelegate of the JotStylusManager. When palm rejection is disabled, all touch events will be reported as stylus events, and will all share the same pressure value of the connected Jot Touch.
+
+_**Note:**_
+_**Palm rejection relies on the orientation of the status bar with in your application, if your application does not support multiple orientations, palm rejection may not behave as expected.**_ 
+
 
 
 # <a name="buttons"/>Configuring the two shortcut buttons
