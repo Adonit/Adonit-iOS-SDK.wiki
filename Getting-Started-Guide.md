@@ -60,6 +60,15 @@ After you are done, your project should be linking against at least these 3 fram
 
 Lastly, you'll need to set the "Other Linker Flags" in your project's build settings. To edit, simply add "-ObjC" and "-all_load" to the linker flags as shown below:
 
+![Add linker flags to project build settings - an overview](images/project_linker_configuration.png)
+
+1. Select your project’s name in the Project Navigator in Xcode
+1. Select your app’s Project
+1. Choose Build Settings
+1. Double check that All and Combined are selected
+1. Scroll down to the Linking section to find "Other Linker Flags"
+1. Doubleclick and add "-ObjC" and "-all_load" flags on their own lines
+
 ![How to add frameworks in Xcode - verifying a framework](images/LinkerFlags.png)
 
 Now you’re ready to start using the JotTouchSDK!
