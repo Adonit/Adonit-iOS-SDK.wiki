@@ -3,7 +3,7 @@
 _**- Team Adonit.**_ 
 
 
-**Please Note: iOS 6.0 is the target for the Jot Touch SDK.**
+**Please Note: iOS 7.0 is the target for the Jot Touch SDK.**
 
 - - - 
 
@@ -42,34 +42,34 @@ After downloading the SDK, copy the included JotTouchSDK.framework into your pro
 
 Next, it’s time to link the JotTouchSDK framework to your app. To do that, select your project’s name in the Project Navigator in Xcode (1), then select your app’s target (2), then choose Build Phases from the top bar navigation (3), and finally press the + button to link a new framework to your project (4).
 
-![How to add frameworks in Xcode - an overview](images/ChooseProject.png)
+![How to add frameworks in Xcode - an overview](images/v2-ChooseProject.png)
 
 Choose the "Add Other" button from the framework modal that appears, and then find and select the JotTouchSDK.framework file from the Finder window.
 
-![How to add frameworks in Xcode - selecting a framework](images/AddOther.png)
+![How to add frameworks in Xcode - selecting a framework](images/v2-AddOther.png)
 
 This will add the JotTouchSDK framework to the list of frameworks that your app will link against when it builds.
 
-![How to add frameworks in Xcode - adding a framework](images/LinkJotTouchSDK.png)
+![How to add frameworks in Xcode - adding a framework](images/v2-LinkJotTouchSDK.png)
 
-The JotTouchSDK also requires two other iOS frameworks: AudioToolbox and CoreBluetooth. Press the + button again, and choose these two frameworks from the list provided by the Xcode framework modal.
+The JotTouchSDK also requires two other iOS frameworks: CoreMotion and CoreBluetooth. Press the + button again, and choose these two frameworks from the list provided by the Xcode framework modal.
 
 After you are done, your project should be linking against at least these 3 frameworks:
 
-![How to add frameworks in Xcode - viewing linked frameworks](images/LinkedFrameworks.png)
+![How to add frameworks in Xcode - viewing linked frameworks](images/v2-LinkedFrameworks.png)
 
-Lastly, you'll need to set the "Other Linker Flags" in your project's build settings. To edit, simply add "-ObjC" and "-all_load" to the linker flags as shown below:
+Lastly, you'll need to set the "Other Linker Flags" in your project's build settings. To edit, simply add "-ObjC" to the linker flags as shown below:
 
-![Add linker flags to project build settings - an overview](images/project_linker_configuration.png)
+![Add linker flags to project build settings - an overview](images/v2-ProjectsLinkerConfiguration.png)
 
 1. Select your project’s name in the Project Navigator in Xcode
 1. Select your app’s Project
 1. Choose Build Settings
 1. Double check that All and Combined are selected
 1. Scroll down to the Linking section to find "Other Linker Flags"
-1. Doubleclick and add "-ObjC" and "-all_load" flags on their own lines
+1. Double click and add the "-ObjC" flag
 
-![How to add frameworks in Xcode - verifying a framework](images/LinkerFlags.png)
+![How to add frameworks in Xcode - verifying a framework](images/v2-LinkerFlags.png)
 
 Now you’re ready to start using the JotTouchSDK!
 
@@ -86,7 +86,7 @@ To use the JotTouchSDK from any of your project’s source files, simply include
 ```
 
 ###Enable the JotTouchSDK
-Before you can connect to a Jot Touch stylus, you’ll need to explicitly enable the SDK from within your application. By default, the JotTouchSDK is disabled. This call will enable the SDK to listen for stylus connections over Bluetooth.
+Before you can connect to a Jot stylus, you’ll need to explicitly enable the SDK from within your application. By default, the JotTouchSDK is disabled. This call will enable the SDK to listen for stylus connections over Bluetooth.
 
 ```objective-c
 [[JotStylusManager sharedInstance] setEnabled:YES];
@@ -98,7 +98,7 @@ To re-disable the SDK after enabling, simply:
 [[JotStylusManager sharedInstance] setEnabled:NO];
 ```
 
-When the JotSDK is disabled, it will never send any calls to the delegates you specify on the JotStylusManager or try and connect to any Jots via bluetooth. 
+When the Jot SDK is disabled, it will never send any calls to the delegates you specify on the JotStylusManager or try and connect to any Jots via bluetooth. 
 
 **After connecting with a Jot for the first time, the Jot Touch SDK will always look for that Jot for the duration the SDK is enabled.** This makes reconnecting extremely quick / reliable for the user, however it requires your application to expose this functionality in one of two ways:
 
@@ -110,7 +110,7 @@ When the JotSDK is disabled, it will never send any calls to the delegates you s
 
 _**For the best user experience, we recommend showing the connection status in your application's UI at all times.**_
 
-With this new Bluetooth 4.0 based SDK, there is no longer a need for a user to pair the device through iOS Settings. The stylus connectivity and pairing process is now conveniently handled within the SDK transparent to your app and end user.
+With this Bluetooth 4.0 based SDK, there is no need for a user to pair the device through iOS Settings. The stylus connectivity and pairing process is  conveniently handled within the SDK transparent to your app and end user.
 
 When the SDK is enabled it will be in one of four possible connection states.
 
@@ -129,7 +129,7 @@ When the SDK is enabled it will be in one of four possible connection states.
 
 Whenever the SDK switches between any of these states (including the Off state), a notification is sent out. You can listen for this by setting up an observer. 
 
-```objective-c	
+```objective-c  
 [[NSNotificationCenter defaultCenter] addObserver: self
                                          selector:@selector(connectionChange:)
                                              name: JotStylusManagerDidChangeConnectionStatus
@@ -189,7 +189,7 @@ To unregister a view, perhaps when deallocating your view, or changing the activ
 
 *NOTE:* The palmRejectorDelegate property on the JotStylusManager handles _all_ stylus drawing notifications.
 
-The JotTouchSDK categorizes each UITouch on a registered view as either a palm, finger, or stylus. If palm rejection is turned on, then only touch events that match a Jot Touch stylus will be forwarded to the delegate. If palm rejection is turned off in the SDK, then every event is considered a stylus event and will be forwarded to the palmRejectorDelegate.
+The JotTouchSDK categorizes each UITouch on a registered view as either a palm, finger, or stylus. If palm rejection is turned on, then only touch events that match a Jot stylus will be forwarded to the delegate. If palm rejection is turned off in the SDK, then every event is considered a stylus event and will be forwarded to the palmRejectorDelegate.
 
 Many applications may add additional gestures to their drawing UIView, such as a pinch-to-zoom gesture. If the user rests their palm on the screen, these gestures might be triggered accidentally. The JotTouchSDK also notifies the palmRejectorDelegate when any additional gestures should be disabled. This is based on both when the palm is detected as well as when the user is actively drawing with the Jot stylus.
 
@@ -221,8 +221,34 @@ Many applications may add additional gestures to their drawing UIView, such as a
 }
 ```
 
-Jot palm rejection can also be optimized for left vs right handed users. The SDK will default to right handed users, but can be set with the palmRejectionOrientation property on the JotStylusManager.
+JotStylusManager has two properties available to help tune the palm rejection behavior. These allow you to tuen the responsiveness of the suggestions to enable/disable gestures notifications. We recommend only adjusting the palmDetectionTouchDelayNoPressure for your speicfic needs as it will override the palmDetectionTouchDelay property while the stylus is down and active on screen.
 
+```objective-c
+#pragma mark - JotStylusManager
+
+// The default delay before giving the okay to re-enable gestures after a stylus has been lifited from the screen, defaults 1 second
+@property (readwrite) CGFloat palmDetectionTouchDelay;
+
+// The delay before giving the okay to re-enable gestures after a stylus has been lifited from screen and no pressure is reported, defaults 0.25 seconds
+@property (readwrite) CGFloat palmDetectionTouchDelayNoPressure;
+```
+
+###<a name="writingStyle"/> Writing Style and Hand Preference
+
+Jot palm rejection can also be optimized for left vs right handed and writing style orientation. The SDK will default to right handed users with a right-down style. A user's selected preference can be set with the JotWritingStyle property on the JotStylusManager. Setting the JotWritingStyle property will overwrite any preference set on JotPalmRejectionOrientation. 
+
+*NOTE:* JotPalmRejectionOrientation is marked for deprication in a later release.
+
+```objective-c
+typedef enum {
+    JotWritingStyleRightUp,
+    JotWritingStyleRightMiddle,
+    JotWritingStyleRightDown,
+    JotWritingStyleLeftUp,
+    JotWritingStyleLeftMiddle,
+    JotWritingStyleLeftDown,
+} JotWritingStyle;
+```
 
 # <a name="Pressure"/>Listening for Pressure Values
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
@@ -258,18 +284,21 @@ However, if you want to know the pressure value of the stylus _right now_, regar
     uint rawPressure = [[JotStylusManager sharedInstance] getPressure];
 ```
 ###Setting a Default Pressure
-When the SDK reports a stylus event, it will include the stylus tip pressure value between 0 and 2047. However, when a stylus is not connected to the SDK, you can decide what pressure value that the SDK should report.
+When the SDK reports a stylus event, it will include the stylus tip pressure value between 0 and 2047. However, when a stylus is not connected to the SDK, you can decide what pressure value that the SDK should report. 
+
+This can also be used to set a custom pressure value to be reported when Jot Script is on screen. If not set, Jot Script will report a pressure value of 1024 while on screen.
+
 
 ```objective-c
 [[JotStylusManager sharedInstance] setUnconnectedPressure:1024];
 ```
 
-This is particularly useful if you are using the pressure value to help determine the width of a pen stroke, for instance. You can set this unconnected pressure value to a reasonable default value for your algorithm. In this way, you can blindly use the pressure data reported by the SDK regardless of a Jot Touch stylus being connected, and be confident that the value will be appropriate for your width algorithm.
+This is particularly useful if you are using the pressure value to help determine the width of a pen stroke, for instance. You can set this unconnected pressure value to a reasonable default value for your algorithm. In this way, you can blindly use the pressure data reported by the SDK regardless of a Jot stylus being connected, and be confident that the value will be appropriate for your width algorithm.
 
 # <a name="palmRejection"/>Enabling Palm Rejection
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 
-The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot Touch 4 stylus is connected.
+The JotTouchSDK also optionally provides advanced palm rejection whenever a Jot stylus is connected.
 
 To enable palm rejection:
 
@@ -277,7 +306,7 @@ To enable palm rejection:
 [[JotStylusManager sharedInstance] setRejectMode:YES];
 ```
 
-When palm rejection is enabled, only events that are known to be Jot Touch stylus events will be reported by the SDK and sent to the palmRejectorDelegate of the JotStylusManager. When palm rejection is disabled, all touch events will be reported as stylus events, and will all share the same pressure value of the connected Jot Touch.
+When palm rejection is enabled, only events that are known to be Jot stylus events will be reported by the SDK and sent to the palmRejectorDelegate of the JotStylusManager. When palm rejection is disabled, all touch events will be reported as stylus events, and will all share the same pressure value of the connected Jot Touch.
 
 _**Note:**_
 _**Palm rejection relies on the orientation of the status bar with in your application, if your application does not support multiple orientations, palm rejection may not behave as expected.**_ 
@@ -292,7 +321,7 @@ To set up an action for the buttons, add the following code when your applicatio
 
 ```objective-c
     [[JotStylusManager sharedInstance] addShortcutOptionButton1Default: [[JotShortcut alloc]
-                                    initWithShortDescription:@"Undo"
+                                    initWithDescriptiveText:@"Undo"
                                     key:@"undo"
                                     target:self 
                                   selector:@selector(undo)
@@ -306,6 +335,13 @@ addShortcutOptionButton2Default:
 ```
 
 These two methods will set the default button behaviors, and will call the target’s selector each time the button is pressed. The repeatRate determines how often the selector will be called if the user holds down the stylus button.
+
+NSNotificationCenter notifications to the defaultCenter are available for button 1 and button 2 up and down events. These are named:
+
+* JotStylusButton1Down
+* JotStylusButton1Up
+* JotStylusButton2Down
+* JotStylusButton2Up
 
 You can also configure additional options that the user can choose for the button behavior. To add user configurable options for the buttons, simply call the method 
 
@@ -324,22 +360,29 @@ Included in the JotTouchSDK is a setting panel that you may use in your applicat
 
 - Jot Touch SDK on/off (optional)
 - Connection Status
-- Battery Level (Bluetooth 4.0 styli only) 
+- Battery Level
 - Support Links
 - Shortcut Button Options
-- Palm Rejection Options (Bluetooth 4.0 styli only) 
+- Writing Style Options
+- Palm Rejection on/off
 
-![The Settings Panel](images/SettingsPanel.png)
+![The Settings Panel](images/v2-SettingsPanel.png)
 
 ###Creating a Jot Settings View Controller
 
-To creating an instance of the Jot Settings View Controller.
+The Jot Settings View Controller will display an appropriate look and feel specific to iOS6 or iOS7, depending on the device's current version.
+
+To create an instance of the Jot Settings View Controller with both the SDK on/off switch and palm rejection views showing:
 ```objective-c
-JotSettingsViewController* settings = [[JotSettingsViewController alloc] initWithOnOffSwitch: YES];
+JotSettingsViewController* settings = [[JotSettingsViewController alloc] init];
 ```
-Optionally, to create an instance of the Jot Settings View Controller without the SDK on/off switch.
+To create an instance of the Jot Settings View Controller without the SDK on/off switch:
 ```objective-c
 JotSettingsViewController* settings = [[JotSettingsViewController alloc] initWithOnOffSwitch: NO];
+```
+To create an instance of the Jot Settings View Controller without the SDK on/off switch AND without palm rejection showing:
+```objective-c
+JotSettingsViewController* settings = [[JotSettingsViewController alloc] initWithOnOffSwitch: NO andShowPalmRejection:NO];
 ```
 The Jot Settings View Controller will adapt to fit any size view, however we recommend placing it in a pop over such as: 
 
@@ -354,13 +397,14 @@ popover = [[UIPopoverController alloc] initWithContentViewController:settings];
 ```
 ###Building your own Settings Panel
 
-If you prefer not to to use the Settings View Controller the [API](https://github.com/Adonit/JotTouchSDK/wiki/API) provides all necessary Methods to create your own settings panel. 
+If you prefer not to to use the Settings View Controller the [API](https://github.com/Adonit/JotTouchSDK/wiki/v2-API) provides all necessary Methods to create your own settings panel. 
 
 # <a name="persistence"/> Persistence
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 The SDK automatically persist the following settings. 
-- The preferred stylus type
-- the preferred stylus name (BT 4.0 only) 
+- the preferred stylus type
+- the preferred stylus name
 - palm rejection on/off
-- palm rejection handedness (left/right)
+- writing style
+- palm rejection handedness from writing style (left/right)
 - shortcut button selection

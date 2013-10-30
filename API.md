@@ -1,18 +1,18 @@
-**_This Page is in progress and will be updated periodically over the next month. 
-If you have any questions please submit an issue to the project with the label "Question"._**
-
-**NOTE: iOS 6.0 is the target for the Jot Touch SDK.**
+**NOTE: iOS 7.0 is the target for the Jot Touch SDK.**
 
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 #Table of Contents
 _Jot Stylus Manager:_
 
 - [Overview](#wiki-JotStylusManager)
-- [Enums](#wiki-JotStylusManagerEnums)
-- [Macro Constants](#wiki-JotPalmRejectionMacroConstants)
-- [Macro Notification Names](#wiki-JotPalmRejectionMacroNotificationNames)
 - [Methods](#wiki-JotStylusManagerMethods)
 - [Properties](#wiki-JotStylusManagerProperties)
+
+_Jot Constants:_
+
+- [Enums](#wiki-JotConstantsEnums)
+- [Macro Constants](#wiki-JotPalmRejectionMacroConstants)
+- [Macro Notification Names](#wiki-JotPalmRejectionMacroNotificationNames)
 
 _Jot Short Cut:_
 
@@ -35,26 +35,21 @@ _Jot Touch:_
 
 #<a name="JotStylusManager"></a> Jot Stylus Manager
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-The JotStylusManager is a singleton class that is the main interface through which you interact with the Jot Styluses. The manager normalizes the interface for various version of Jot Touch.
-
-- The Jot Touch (which is the BT2.1 version), has to connect through the Bluetooth headset audio channel. This version does not support palm rejection.
-- The Jot Touch 4 (which is the BT4 version), connects directly to the running application. This version will support palm rejection and also exposes battery level information.
+The JotStylusManager is a singleton class that is the main interface through which you interact with the Jot pens. The manager normalizes the interface for various version of Jots.
 
 Additionally, the JotStylusManager handels all screen events for the palmRejectionDelegate. 
 
 
 ###Persistance
-The Jot Stylus Manager persists certain settings for your application automatically and will share some settings between different apps that integrate the SDK. 
+The Jot Stylus Manager persists certain settings for your application automatically. 
 
 Persisted for your app:
 - Palm Rejection Enabled
 - Button 1 shortcut
 - Button 2 shortcut
-
-Shared between all apps implementing the SDK
-- Palm Rejection Orientation
+- Writing Style
 - Preferred Stylus Type
-- Preferred Stylus Name (if Jot Touch 4)
+- Preferred Stylus Name
 
 ###Connection Management
 The Jot Connection Manager has 5 different connection states that it can be in. This state is stored in the connectionStatus property. When the state changes a notification is dispatched. A macro is defined in the JotStylusManager that you can use to listen for this notification. The status types are represented by the [JotConnectionStatus Enum](#wiki-JotConnectionStatus)
@@ -77,86 +72,6 @@ You can always undo this with a similar call to unregisterView:
 [[JotStylusManager sharedInstance] unregisterView:yourDrawingView]
 ```
 
-
-##<a name="JotStylusManagerEnums"></a> Enums - _JotStylusManager_
-
-
-
-###<a name="JotConnectionStatus"> </a>JotConnectionStatus
-
-``` objective-c
-JotConnectionStatusOff
-// The manager is disabled.
-```
-``` objective-c
-JotConnectionStatusScanning
-/* There is no preferred stylus and the manager is scanning for any stylus in range.
-   Note: In this state only, Jot Touch 4's must be within three feet of the iPad to connect */
-```
-``` objective-c
-JotConnectionStatusPairing
-/*There are multiple styluses connected and the manager is waiting to identify the proper 
-   stylus to use. The manager waits until one of the stylus tips is depressed (the user draws) 
-   at which point that stylus becomes preferred and the manager moves to the connected state */
-```
-``` objective-c
-JotConnectionStatusConnected
-// The manager is connected to a stylus
-```
-
-``` objective-c
-JotConnectionStatusDisconnected
-/* The manager has no connected stylus, but has a preferred stylus set and it is looking 
-   only to connect with that particular stylus. */
-```
-###<a name="JotPreferredStylusType"> </a> JotPreferredStylusType
-```objective-c
-JotPreferredStylusBT21
-// The preferred stylus is a Jot Touch
-```
-
-```objective-c
-JotPreferredStylusBT40
-// The preferred stylus is a Jot Touch 4
-```
-
-```objective-c
-JotNoPreferredStylus
-// There is no preferred stylus
-```
-
-###<a name="JotPalmRejectionOrientation"> </a> JotPalmRejectionOrientation
-```objective-c
-JotPalmRejectionLeftHanded
-// The palm rejection mode is for left handed users.
-```
-```objective-c
-JotPalmRejectionRightHanded
-// The palm rejection mode is for right handed users.
-```
-
-##<a name="JotPalmRejectionMacroConstants"> </a>Macro Constants - _JotStylusManager_
-
-```objective-c
-JOT_MIN_PRESSURE
-//  The minimum value that comes out for the stylus pressure, currently 0
-```
-```objective-c
-JOT_MAX_PRESSURE
-// The maximum value that comes out for the stylus pressure, currently 2047
-```
-
-##<a name="JotPalmRejectionMacroNotificationNames"></a> Macro Notification Names - _JotStylusManager_
-
-
-```objective-c
-JotStylusManagerDidChangeConnectionStatus
-// A notication name that is broadcast when the connection status changes
-```
-```objective-c
-JotStylusManagerDidChangeBatteryLevel
-// A notification name that is broadcast when the battery level changes
-```
 ##<a name="JotStylusManagerMethods"></a> Methods - _JotStylusManager_
 
 
@@ -205,8 +120,7 @@ JotStylusManagerDidChangeBatteryLevel
 -(void)forgetAndTurnOffStylus
 /* This will disconnect from the current stylus and go back into scanning mode, 
    clearing out the preferred stylus.
-   - If connected to a Jot Touch 4 this will turn off the stylus
-   - If connected to a Jot Touch the manager will wait 5 seconds to connect to another Jot Touch */
+   - If connected to a Jot this will turn off the stylus */
 ```
 ```objective-c
 -(void)launchHelp
@@ -222,10 +136,14 @@ JotStylusManagerDidChangeBatteryLevel
 // The current SDK version
 ```
 
+```objective-c
+(readonly) NSString *SDKBuildVersion
+// The current build number of the SDK version
+```
 
 ```objective-c
 (readwrite) BOOL enabled
-// Whether the manager is on or off 
+// Whether the manager is on or off, if set to NO will clear out the prefered stylus 
 ```
 
 ```objective-c
@@ -235,15 +153,23 @@ JotStylusManagerDidChangeBatteryLevel
 
 ```objective-c
 (readonly) JotPreferredStylusType preferredStylusType
-// Current preferred stylus type.
+// Current preferred stylus type [*Deprecated*].
 ```
-
 
 ```objective-c
 (readwrite) uint unconnectedPressure
-// When no stylus is connected, the pressure will be set to whatever value this is. Defaults to 0.
+// When no stylus is connected, or a Jot Script, the pressure will be set to whatever value this is. Defaults to 0 or 1024 for Script.
 ```
 
+```objective-c
+(readwrite) CGFloat palmDetectionTouchDelay
+// Delay used to tune re-enabling gestures through palm rjection Delegate jotSuggestsToEnableGestures when a stylus is lifted from the screen, defaults to 1 second.
+```
+
+```objective-c
+(readwrite) CGFloat palmDetectionTouchDelayNoPressure
+// Delay used to tune re-enabling gestures through palm rjection Delegate jotSuggestsToEnableGestures when a stylus is not reporting any pressure (overrides palmDetectionTouchDelay), defaults to 0.25 seconds.
+```
 
 ```objective-c
 (readonly) NSArray *shortcuts
@@ -259,9 +185,15 @@ JotStylusManagerDidChangeBatteryLevel
 (readwrite) JotShortcut *button2Shortcut
 // The current shortcut set to fire when button 2 is pressed.
 ```
+
 ```objective-c
 (readwrite) id<JotPalmRejectionDelegate> palmRejectorDelegate
 // Delegate for the palm rejection methods to be called on
+```
+
+```objective-c
+(readwrite) JotWritingStyle writingStyle
+// Property to set the user's writing style setup
 ```
 
 ```objective-c
@@ -274,18 +206,148 @@ JotStylusManagerDidChangeBatteryLevel
 // Current palm rejection orientation, left or right handed.
 ```
 
-
 ```objective-c
 (readonly) uint batteryLevel
 // Current battery level, returns the following: 10,20,40,60,80,100
 ```
+
+##<a name="JotConstantsEnums"></a> Enums - _JotConstants_
+
+
+
+###<a name="JotConnectionStatus"> </a>JotConnectionStatus
+
+``` objective-c
+JotConnectionStatusOff
+// The manager is disabled.
+```
+``` objective-c
+JotConnectionStatusScanning
+/* There is no preferred stylus and the manager is scanning for any stylus in range.
+   Note: In this state only, Jot Touch 4's must be within three feet of the iPad to connect */
+```
+``` objective-c
+JotConnectionStatusPairing
+/*There are styluses connected and no prefered stylus. The manager is waiting to identify the proper 
+   stylus to use. The manager waits until one of the stylus tips is pressed (the user draws) 
+   at which point that stylus becomes preferred and the manager moves to the connected state */
+```
+``` objective-c
+JotConnectionStatusConnected
+// The manager is connected to a stylus
+```
+
+``` objective-c
+JotConnectionStatusDisconnected
+/* The manager has no connected stylus, but has a preferred stylus set and it is looking 
+   only to connect with that particular stylus. */
+```
+###<a name="JotPreferredStylusType"> </a> JotPreferredStylusType
+```objective-c
+JotPreferredStylusBT21
+// The preferred stylus is a Jot Touch
+```
+
+```objective-c
+JotPreferredStylusBT40
+// The preferred stylus is a Jot Touch 4
+```
+
+```objective-c
+JotNoPreferredStylus
+// There is no preferred stylus
+```
+
+###<a name="JotPalmRejectionOrientation"> </a> JotPalmRejectionOrientation [_Deprecated_]
+
+```objective-c
+JotPalmRejectionLeftHanded
+// The palm rejection mode is for left handed users.
+```
+```objective-c
+JotPalmRejectionRightHanded
+// The palm rejection mode is for right handed users.
+```
+
+###<a name="JotWritingStyle"> </a> JotWritingStyle
+
+```objective-c
+JotWritingStyleRightUp
+// Palm reject right hand, from upper right side
+```
+
+```objective-c
+JotWritingStyleRightMiddle
+// Palm reject right hand, from middle of the side
+```
+
+```objective-c
+JotWritingStyleRightDown
+// Palm reject right hand, from lower right side
+```
+
+```objective-c
+JotWritingStyleLeftUp
+// Palm reject left hand, from upper left side
+```
+
+```objective-c
+JotWritingStyleLeftMiddle
+// Palm reject left hand, from middle of side
+```
+
+```objective-c
+JotWritingStyleLeftDown
+// Palm reject left hand, from lower left side
+```
+
+
+##<a name="JotPalmRejectionMacroConstants"> </a>Macro Constants - _JotConstants_
+
+```objective-c
+JOT_MIN_PRESSURE
+//  The minimum value that comes out for the stylus pressure, currently 0
+```
+```objective-c
+JOT_MAX_PRESSURE
+// The maximum value that comes out for the stylus pressure, currently 2047
+```
+
+##<a name="JotPalmRejectionMacroNotificationNames"></a> Macro Notification Names - _JotConstants_
+
+
+```objective-c
+JotStylusManagerDidChangeConnectionStatus
+// A notication name that is broadcast when the connection status changes
+```
+```objective-c
+jotStylusButton1Down
+// A notification name that is broadcast when button 1 is pressed down
+```
+
+```objective-c
+jotStylusButton1Up
+// A notification name that is broadcast when button 1 is released
+```
+
+```objective-c
+jotStylusButton2Down
+// A notification name that is broadcast when the button 2 is pressed down
+```
+
+```objective-c
+jotStylusButton2Up
+// A notification name that is broadcast when button 2 is released
+```
+
+
 #<a name="JotShortcut"></a> Jot Shortcut
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 When shortcuts are created and they are added to the array of shortcut options in the manager. Each shortcut is setup with a description, key, target and selector.
 
 ``` objective-c
 [[JotStylusManager sharedInstance] addShortcutOptionButton1Default: [[JotShortcut alloc]
-                                          initWithShortDescription:@"Undo"
+                                          initWithDescriptiveText:@"Undo"
                                  			       key:@"undo"
                                                             target:self 
                                                           selector:@selector(undo)]];  
@@ -299,7 +361,7 @@ By default the shortcut method is fired when the user presses the button. Option
 
 ```objective-c
 [[JotStylusManager sharedInstance] addShortcutOptionButton1Default: [[JotShortcut alloc]
-                                          initWithShortDescription:@"Undo"
+                                          initWithDescriptiveText:@"Undo"
                                                                key:@"undo"
                                                             target:self 
                                                           selector:@selector(undo)
@@ -310,7 +372,7 @@ To prevent accidental firings the shortcut buttons by default won't fire while t
 
 ``` objective-c
 [[JotStylusManager sharedInstance] addShortcutOptionButton1Default: [[JotShortcut alloc]
-                                          initWithShortDescription:@"Undo"
+                                          initWithDescriptiveText:@"Undo"
                                                                key:@"Undo"
 					                key target:self 
 					                  selector:@selector(undo)
@@ -320,14 +382,14 @@ To prevent accidental firings the shortcut buttons by default won't fire while t
 ##<a name="JotShortcutMethods"/> </a>Methods - _JotShortcut_
 
 ```objective-c
--(id)initWithShortDescription:(NSString *)shortDescription 
+-(id)initWithDescriptiveText:(NSString *)DescriptiveText 
 			  key:(NSString *)key
 	               target:(id)target 
     	             selector:(SEL)selector
 ```
 
 ```objective-c
--(id)initWithShortDescription:(NSString *)shortDescription 
+-(id)initWithDescriptiveText:(NSString *)DescriptiveText 
 		          key:(NSString *)key
 		       target:(id)target 
     		     selector:(SEL)selector 
@@ -335,7 +397,7 @@ To prevent accidental firings the shortcut buttons by default won't fire while t
 ```
 
 ```objective-c
--(id)initWithShortDescription:(NSString *)shortDescription 
+-(id)initWithDescriptiveText:(NSString *)DescriptiveText 
  			  key:(NSString *)key
 		       target:(id)target 
 		     selector:(SEL)selector 
@@ -343,7 +405,7 @@ To prevent accidental firings the shortcut buttons by default won't fire while t
 ```
 
 ```objective-c
--(id)initWithShortDescription:(NSString *)shortDescription 
+-(id)initWithDescriptiveText:(NSString *)DescriptiveText 
 			  key:(NSString *)key
 		       target:(id)target 
 		     selector:(SEL)selector 
@@ -383,7 +445,7 @@ To prevent accidental firings the shortcut buttons by default won't fire while t
 ##<a name="JotShortcutProperties"/> </a>Properties - _JotShortcut_
 
 ```objective-c
-(readwrite) NSString *shortDescription
+(readwrite) NSString *descriptiveText
 // Description for the shortcut that the user will see in the shortcut button UI
 ```
 ```objective-c
