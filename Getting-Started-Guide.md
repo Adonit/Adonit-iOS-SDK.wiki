@@ -33,25 +33,25 @@ After downloading the SDK, copy the included JotTouchSDK.framework into your pro
 
 Next, it’s time to link the JotTouchSDK framework to your app. To do that, select your project’s name in the Project Navigator in Xcode (1), then select your app’s target (2), then choose Build Phases from the top bar navigation (3), and finally press the + button to link a new framework to your project (4).
 
-![How to add frameworks in Xcode - an overview](images/ChooseProject.png)
+![How to add frameworks in Xcode - an overview](images/v2-ChooseProject.png)
 
 Choose the "Add Other" button from the framework modal that appears, and then find and select the JotTouchSDK.framework file from the Finder window.
 
-![How to add frameworks in Xcode - selecting a framework](images/AddOther.png)
+![How to add frameworks in Xcode - selecting a framework](images/v2-AddOther.png)
 
 This will add the JotTouchSDK framework to the list of frameworks that your app will link against when it builds.
 
-![How to add frameworks in Xcode - adding a framework](images/LinkJotTouchSDK.png)
+![How to add frameworks in Xcode - adding a framework](images/v2-LinkJotTouchSDK.png)
 
 The JotTouchSDK also requires two other iOS frameworks: CoreMotion and CoreBluetooth. Press the + button again, and choose these two frameworks from the list provided by the Xcode framework modal.
 
 After you are done, your project should be linking against at least these 3 frameworks:
 
-![How to add frameworks in Xcode - viewing linked frameworks](images/LinkedFrameworks.png)
+![How to add frameworks in Xcode - viewing linked frameworks](images/v2-LinkedFrameworks.png)
 
 Lastly, you'll need to set the "Other Linker Flags" in your project's build settings. To edit, simply add "-ObjC" to the linker flags as shown below:
 
-![Add linker flags to project build settings - an overview](images/ProjectsLinkerConfiguration.png)
+![Add linker flags to project build settings - an overview](images/v2-ProjectsLinkerConfiguration.png)
 
 1. Select your project’s name in the Project Navigator in Xcode
 1. Select your app’s Project
@@ -60,7 +60,7 @@ Lastly, you'll need to set the "Other Linker Flags" in your project's build sett
 1. Scroll down to the Linking section to find "Other Linker Flags"
 1. Double click and add the "-ObjC" flag
 
-![How to add frameworks in Xcode - verifying a framework](images/LinkerFlags.png)
+![How to add frameworks in Xcode - verifying a framework](images/v2-LinkerFlags.png)
 
 Now you’re ready to start using the JotTouchSDK!
 
@@ -356,7 +356,7 @@ Included in the JotTouchSDK is a setting panel that you may use in your applicat
 - Writing Style Options
 - Palm Rejection on/off (optional)
 
-![The Settings Panel](images/SettingsPanel.png)
+![The Settings Panel](images/v2-SettingsPanel.png)
 
 ###Creating a Jot Settings View Controller
 
