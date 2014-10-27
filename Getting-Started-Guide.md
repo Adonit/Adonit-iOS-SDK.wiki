@@ -360,7 +360,7 @@ Included in the JotTouchSDK is a setting panel that you may use in your applicat
 
 ###Creating a Jot Settings View Controller
 
-The Jot Settings View Controller will display an appropriate look and feel specific to iOS6 or iOS7, depending on the device's current version.
+The Jot Settings View Controller will display an appropriate look and feel depending on the device's current version.
 
 To create an instance of the Jot Settings View Controller with both the SDK on/off switch and palm rejection views showing:
 ```objective-c
