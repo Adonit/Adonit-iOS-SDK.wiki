@@ -94,7 +94,7 @@ When the Jot SDK is disabled, it will never send any calls to the delegates you 
 **After connecting with a Jot for the first time, the Jot Touch SDK will always look for that Jot for the duration the SDK is enabled.** This makes reconnecting extremely quick / reliable for the user, however it requires your application to expose this functionality in one of two ways:
 
 - Expose controls to enable / disable the Jot Touch SDK from the UI. This is required because disabling the Jot Touch SDK clears the preferred stylus.
-- Add an instance of the [Jot Settings View Controller](#wiki-settingsPannel) to your application to manage this for you.
+- Add an instance of the [Jot Settings View Controller](#wiki-settingsPanel) to your application to manage this for you.
 
 # <a name="connectionEvents"/>Listen for Stylus Connection Events
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
