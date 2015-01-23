@@ -19,7 +19,7 @@ The Jot Stylus Manager persists certain settings for your application automatica
 - Preferred Stylus Name
 
 ###Connection Management
-The JotStylusManager has 5 different possible connection states. The current state is reflected in the connectionStatus property. When the state changes a JotStylusManagerDidChangeConnectionStatus is dispatched. The status types are represented by the [JotConnectionStatus Enum](#wiki-JotConnectionStatus)
+The JotStylusManager has 5 different possible connection states. Those possibilities are Scanning, Pairing, Connected, Disconnected and Off. The current state is reflected in the connectionStatus property. When the state changes a JotStylusManagerDidChangeConnectionStatus is dispatched.
 
 ###Palm Rejection Delegation
 In order for the JotStylusManager to get access to touch events you need to register a view with the manager. Once registered all screen touch events are piped into the manager, which then will call the appropriate methods on the palmRejectionDelegate.
