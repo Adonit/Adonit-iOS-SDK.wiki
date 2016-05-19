@@ -1,8 +1,8 @@
 # Importing the Framework
 
-1. Download the latest version of the SDK from GitHub or clone the repository directly by excecuting 
+1. Download the latest version of the SDK from GitHub or clone the repository directly by executing 
 	
-	`git clone https://github.com/Adonit/JotTouchSDK.git`
+	`git clone https://github.com/Adonit/Adonit-iOS-SDK.git`
 	
 	from the command line.
 
@@ -35,7 +35,7 @@
 8. Be sure to include the SDK’s header file wherever you wish to use it within your application like so
 
 	```objective-c
-	#import <JotTouchSDK/JotTouchSDK.h>
+	#import <AdonitSDK/AdonitSDK.h>
 	```	
 
 # Importing the Bundle
@@ -52,10 +52,3 @@ If you're going to be using any part of the SDK's Connection and Settings UI, yo
 3. The bundle should now appear under the Copy Bundle Resources build step.
 
 	![Bundle Added](images/BundleAdded.png)
-
-# Installing Detailed Documentation
-For complete documentation on the Jot Touch SDK:
- 1. Download and uncompress this [docset](documentation/net.adonit.jottouchsdk.JotTouchSDK.docset.zip)
- 2. Copy that docset to ~/Library/Developer/Shared/Documentation/DocSets
- 3. Restart Xcode
- 4. Open the 'Documentation and API Reference' window 
