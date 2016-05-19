@@ -30,10 +30,10 @@ Any shortcut added using this method can be retrieved later by using the shortcu
 [[JotStylusManager sharedInstance] addShortcutOptionButton2Default:undoShortcut];
 ```
 
-As an alternative to using JotShortcuts, you can also add an observer to the default NSNotificationCenter for the following notifications.
-- JotStylusButton1Down
-- JotStylusButton1Up
-- JotStylusButton2Down
-- JotStylusButton2Up
+As an alternative to using JotShortcuts, you can also add an observer to the default NSNotificationCenter for the following notifications.  
+- JotStylusButton1Down  
+- JotStylusButton1Up  
+- JotStylusButton2Down  
+- JotStylusButton2Up 
 
 Also consider using the [[Shortcut Button View Controller]] which allows a user to connect an action with a physical shortcut button.
