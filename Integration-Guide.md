@@ -1,4 +1,4 @@
-By adopting the guidelines in the following articles, you can create a premier integration of the Jot Touch SDK within your application.
+By adopting the guidelines in the following articles, you can create a premier integration of the Adonit SDK within your application.
 
 - [[Enabling the SDK]]
 - [[Monitoring Connection State]]
