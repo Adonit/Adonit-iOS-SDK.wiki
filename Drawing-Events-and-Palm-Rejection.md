@@ -1,13 +1,10 @@
 
 
-Palm rejection involves filtering out any touch on the screen that isn’t coming from the stylus. In order for the SDK to accomplish that task, it needs to inspect each touch at the `sendEvent` level. Once we have identified a stylus on screen we send our own `JotStroke` events via the `JotStrokeDelegate`.
-
-Step 1: **Sending Events**  
-Step 2: **Hook up Stylus Events**  
+Palm rejection involves filtering out any touch on the screen that isn’t coming from the stylus. In order for the SDK to accomplish this task, it needs to inspect each touch at the `sendEvent` level. Once we have identified a stylus on screen we send our own `JotStroke` events via the `JotStrokeDelegate`.
 
 ## Sending Events
 
-The first integration point is to make sure events are being delivered to the new `AdonitTouchTypeIdentifier` engine, which is used to detect stylus as early in the event delivery flow as possible. The easiest way to do this is to subclass `JotDrawingApplication`, which includes built-in support for this event delivery. In your `main.m`, replace the normal call to `UIApplicationMain` with:
+The first integration point is to make sure events are being delivered to the new `AdonitTouchTypeIdentifier` engine, which is used to detect stylus generated touches as early in the event delivery flow as possible. The easiest way to do this is to subclass `JotDrawingApplication`, which includes built-in support for this event delivery. In your `main.m`, replace the normal call to `UIApplicationMain` with:
 
 ```
 #import <AdonitSDK/AdonitSDK.h>
@@ -55,22 +52,13 @@ The critical code is to make sure you call `classifyAdonitDeviceIdentificationFo
 
 ## Hookup Stylus Events
 
-`[[JotStylusManager sharedInstance] enable];`
+Next you need to assign a view or viewController to our `JotStrokeDelegate’
 
-Most of the stylus integration from this point on is similar to 2.7 of our SDK, but we have changed some names to more closely reflect the purpose and function of our SDK.
-
-`JotPalmRejectionDelegate` ->                                 `jotStrokeDelegate`  
-`[JotStylusManager sharedInstance].palmRejectorDelegate` ->   `[JotStylusManager sharedInstance].jotStrokeDelegate`  
-`JotTouch` object ->                                          `JotStroke` object  
-
-Similar to the renaming to `JotStroke` Objects and a `JotStrokeDelegate`, the delegate events with stylus information have also been renamed.
-
-`jotStylusTouchBegan:` ->                                     `jotStylusStrokeBegan:`  
-`jotStylusTouchMoved:` ->                                     `jotStylusStrokeMoved:`  
-`jotStylusTouchEnded:` ->                                     `jotStylusStrokeEnded:`  
-`jotStylusTouchCancelled:` ->                                 `jotStylusStrokeCancelled:`  
-
-Also note, that these stylus events now directly provide the stroke object, instead of embedding them within an `NSSet` object.
+```objective-c
+[JotStylusManager sharedInstance].jotStrokeDelegate = yourDrawingView;
+[[JotStylusManager sharedInstance] enable];
+```
+As a stylus moves on the screen you will get specific `JotStroke` events that serve you a JotStroke object with location and pressure.
 
 `- (void)jotStylusStrokeBegan:(nonnull JotStroke *)stylusStroke;`  
 `- (void)jotStylusStrokeMoved:(nonnull JotStroke *)stylusStroke;`  
@@ -78,10 +66,21 @@ Also note, that these stylus events now directly provide the stroke object, inst
 `- (void)jotStylusStrokeCancelled:(nonnull JotStroke *)stylusStroke;`  
 
 ```objective-c
+- (void)jotStylusStrokeMoved:(JotStroke *)stylusStroke
+{
+    CGPoint location = [stylusStroke locationInView:self];
+    CGFloat pressure = [stylusStroke.pressure];
+    
+    //... Rest of your stroke and draw code
+}
+```
+By default our SDK will track a stylus everywhere on screen, but you may want to register a specific view or several views to only receive stylus events that begin in those views. You can specify which views have stylus interaction by registering your views with the `JotStylusManager`.
+
+```objective-c
 [[JotStylusManager sharedInstance] registerView:yourDrawingView];
 ```
 
-You can always stop the SDK from inspecting touches on a view by unregistering it. This is often done if the user can switch between different drawings in your application and you are creating a new drawing view and discarding the old one. Unregistering a view is very similar to registering it.
+You can always unregister a view to stop receiving stylus events that begin in them. If you have no views registered the SDK will resume serving stylus events for the entire screen. Unregistering a view is very similar to registering it.
 
 ```objective-c
 [[JotStylusManager sharedInstance] unregisterView:yourDrawingView];
@@ -93,27 +92,16 @@ You can also use the JotStylusManager to find out if a particular view is regist
 BOOL isViewRegistered = [[JotStylusManager sharedInstance] isViewRegistered:yourDrawingView];
 ```
 
-Now that your view is registered with the SDK, the SDK will start reporting JotTouches to its palmRejectorDelegate. Simply set the palmRejectorDelegate to whatever object you would like to receive these JotTouch events. Typically this is your drawing view, but it could be any object in your application.
+## Palm Rejection
 
-```objective-c
-[[JotStylusManager sharedInstance] setPalmRejectorDelegate:yourDrawingView];
-```
+Palm rejection allows a user to rest their palm on the screen for a more comfortable writing and drawing experience. Their are two parts to successful Palm Rejection.
 
-The palmRejectorDelegate must conform to the PalmRejectionDelegate protocol.
+Only having the stylus mark the screen
 
-The jotStylusTouchBegan/Moved/Ended/Cancelled methods report JotTouches in a very similar manner to the way that iOS reports UITouches. However, JotTouches contain additional information beyond what a UITouch provides.
-- Pressure - This is an indication of how hard the user was pressing the stylus against the screen of the device.
-- Angle - This is the relative vertical angle between the stylus and the iOS device's screen. You can use this information to create more expressive and realistic brushes.
-- Corrected Location -The location of each UITouch needs to be corrected for two different, but important reasons:
-   1. Offset - The transmitter in the stylus is not located exactly at the actual tip of the stylus. As a result, the touch location reported by iOS in a UITouch will always be ‘offset’ from the actual end of the stylus. The SDK corrects for this offset and that correction is included in the location reported by each JotTouch.
-   2. Wavy Line - As Apple has changed the physical construction of the iPad screen to make it thinner and thinner, our stylus overwhelms the iPads mechanism for determining if a finger is touching the screen. This results in diagonal straight lines drawn across the iPad screen to appear ‘wavy’. The SDK corrects for this waviness and that correction is included in the location reported by each JotTouch.
+Not triggering zoom, pan, and rotate gestures with a palm.
+
 
 The jotSuggestsToEnable/DisableGestures methods allow you to temporarily suspend any gestures you may have on your drawing view while the stylus is on screen (such as zooming or panning).
 
-Finally, to only receive JotTouches for touches that are related to the stylus. You’ll need to turn on palm rejection. You can accomplish this by using the rejectMode property of the JotStylusManager.
-
-```objective-c
-[[JotStylusManager sharedInstance] setRejectMode:YES];
-```
 
 Also consider using the [[Connection and Settings View Controller]] which can display a switch which allows the user to enable and disable palm rejection.
