@@ -98,10 +98,54 @@ Palm rejection allows a user to rest their palm on the screen for a more comfort
 
 Only having the stylus mark the screen
 
+```objective-c
+- (void)touchesMoved:(NSSet *)touches withEvent:(UIEvent *)event
+{
+    // Only draw from JotStrokeDelegate stylus events if stylus connected.
+    if ([JotStylusManager sharedInstance].isStylusConnected) { return; }
+    
+    // rest of finger driven drawing code...
+}
+```
+
 Not triggering zoom, pan, and rotate gestures with a palm.
 
 
 The jotSuggestsToEnable/DisableGestures methods allow you to temporarily suspend any gestures you may have on your drawing view while the stylus is on screen (such as zooming or panning).
 
+```objective-c
+/** Suggest to disable gestures when the pen is down to prevent conflict
+ */
+- (void)jotSuggestsToDisableGestures;
 
-Also consider using the [[Connection and Settings View Controller]] which can display a switch which allows the user to enable and disable palm rejection.
+/** Suggest to enable gestures when the pen is not down as there are no potential conflicts
+ */
+- (void)jotSuggestsToEnableGestures;
+```
+
+
+```objective-c
+ // default delay is 1 second. 
+    [JotStylusManager sharedInstance].suggestionToEnableGesturesDelay = 0.35;
+```
+
+```objective-c
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldReceiveTouch:(UITouch *)touch
+{
+    if (touch.adonitTouchIdentification == AdonitTouchIdentificationTypeStylus) {
+       // NSLog(@"stylus touch avoided in shouldReceiveTouch");
+        return  NO;
+    }
+    
+    if ([touch respondsToSelector:@selector(majorRadius)]){
+        if (touch.majorRadius / touch.majorRadiusTolerance > 13.0) {
+            //NSLog(@"palm detected in shouldReceiveTouch");
+            return NO;
+        }
+    }
+    
+    return YES;
+}
+```
+
+For more information see our [example app.](https://github.com/Adonit/Adonit-iOS-SDK-And-Workshop/tree/develop/JotTouchExample)
