@@ -94,9 +94,9 @@ BOOL isViewRegistered = [[JotStylusManager sharedInstance] isViewRegistered:your
 
 ## Palm Rejection
 
-Palm rejection allows a user to rest their palm on the screen for a more comfortable writing and drawing experience. Their are two parts to successful Palm Rejection.
+Palm rejection allows a user to rest their palm on the screen for a more comfortable writing and drawing experience. There are two parts to successful Palm Rejection.
 
-Only having the stylus mark the screen
+The **first** part is only having the stylus mark the screen. To do this drive all drawing from our `JotStrokeDelegate` events when a stylus is connected. You should also disable the drawing logic that is UITouch driven in your views or gestures once a stylus is connected.
 
 ```objective-c
 - (void)touchesMoved:(NSSet *)touches withEvent:(UIEvent *)event
@@ -108,10 +108,7 @@ Only having the stylus mark the screen
 }
 ```
 
-Not triggering zoom, pan, and rotate gestures with a palm.
-
-
-The jotSuggestsToEnable/DisableGestures methods allow you to temporarily suspend any gestures you may have on your drawing view while the stylus is on screen (such as zooming or panning).
+The **second** part of palm rejection is not triggering zoom, pan, and rotate gestures with a resting palm.  To prevent a palm from triggering these gestures during a stylus stroke, you can disable/enable gestures using the `JotStrokeDelegate` suggestion methods around disabling and enabling gestures.
 
 ```objective-c
 /** Suggest to disable gestures when the pen is down to prevent conflict
@@ -123,11 +120,14 @@ The jotSuggestsToEnable/DisableGestures methods allow you to temporarily suspend
 - (void)jotSuggestsToEnableGestures;
 ```
 
+The `jotSuggestsToEnableGestures` has a delay timer that prevents it from enabling gestures between sequential fast strokes while writing or drawing. You can customize this duration.
 
 ```objective-c
  // default delay is 1 second. 
     [JotStylusManager sharedInstance].suggestionToEnableGesturesDelay = 0.35;
 ```
+
+Preventing gestures from firing when a palm is resting before a drawn stroke or after a drawn stroke is a bit more nuanced and complicated. It may take separate approaches per gesture to be most effective. One step you can do to quickly get your app part way there is to cut off any gestures that where triggered from our stylus, or that have a touch radius larger than a typical finger.
 
 ```objective-c
 - (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldReceiveTouch:(UITouch *)touch
