@@ -101,7 +101,7 @@ The **first** part is only having the stylus mark the screen. To do this drive a
 ```objective-c
 - (void)touchesMoved:(NSSet *)touches withEvent:(UIEvent *)event
 {
-    // Only draw from JotStrokeDelegate stylus events if stylus connected.
+    // Only draw from JotStrokeDelegate stylus events if a stylus connected.
     if ([JotStylusManager sharedInstance].isStylusConnected) { return; }
     
     // rest of finger driven drawing code...
