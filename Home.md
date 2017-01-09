@@ -6,9 +6,10 @@ Adonit is a company of creative thinkers built to empower people to make their i
 ## Adonit Styluses (aka Jots)
 Adonit sells active, Bluetooth-enabled styluses - all of which are supported through the Jot Touch SDK. To request a stylus for your development needs, please visit our [developer's page](http://www.adonit.net/developers/).
 
-- Jot Script: Focused primarily on the note-taker. Jot Script does not have more advanced features such as pressure sensitivity or shortcut buttons. 
-- Jot Touch: Focused on artists and other drawing applications. Jot Touch is pressure-sensitive and has two shortcut buttons. 
-- Adobe Ink: Also focused on artists and other drawing applications. Adobe Ink is pressure-sensitive and has one shortcut button.
+- [Pixel](http://www.adonit.net/jot/pixel): An enhanced version of the Jot Touch. To provide an alternative for interacting with on screen controls, this stylus has a special scroll sensor hidden under the shortcut buttons.
+- [Jot Touch](http://www.adonit.net/jot/touch): Focused on artists and other drawing applications. Jot Touch is pressure-sensitive and has two shortcut buttons. 
+- [Jot Script](http://www.adonit.net/jot/script): Focused primarily on the note-taker. Jot Script does not have more advanced features such as pressure sensitivity or shortcut buttons. 
+- [Adobe Ink](https://helpx.adobe.com/ink-and-slide): Also focused on artists and other drawing applications. Adobe Ink is pressure-sensitive and has one shortcut button.
 
 ## Get Started
 All the information you need to get up and running with the Jot Touch SDK is found in the [[Getting Started Guide]]. However, please follow our [[Integration Guide]] to achieve the best possible integration.
