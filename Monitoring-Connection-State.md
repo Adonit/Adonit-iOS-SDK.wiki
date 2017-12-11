@@ -31,6 +31,9 @@ The example code below sets the title of a button based on a connection status n
             [settingsButton setTitle:@"Connected" forState:UIControlStateNormal];
         case JotConnectionStatusDisconnected:
             [settingsButton setTitle:@"Disconnected" forState:UIControlStateNormal];
+        case JotConnectionStatusStylusNotSupportThePlatform:
+        case JotConnectionStatusSwapStylusNotSupportThePlatform:
+            show message @"This stylus is compatible with iPad Pro only."
         default:
             [settingsButton setTitle:@"" forState:UIControlStateNormal];
     }
@@ -38,3 +41,19 @@ The example code below sets the title of a button based on a connection status n
 ```
 
 Also consider using the [[Connection Status View Controller]] which automatically monitors and displays the current connection status as well as provides a launching point for connecting and configuring Jots.
+
+### Connection Unexpected State Handling
+
+When pixel connected to iPad pro series, SDK will send a recommend string notification 
+
+```
+[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(showRecommendString:) 
+                                                       name:JotStylusNotificationRecommend object:nil];
+
+- (void)showRecommendString:(NSNotification *)note
+{
+    NSString *recommend = note.userInfo[JotStylusNotificationRecommendKey];
+    [JotTouchStatusHUD showJotHUDInView:self.view topLineMessage:recommend bottomeLineMessage:@""];
+}
+
+```
